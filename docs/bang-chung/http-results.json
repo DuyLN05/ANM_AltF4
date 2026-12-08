@@ -1,0 +1,600 @@
+{
+    "schema_version": 1,
+    "project": "SecureAccess",
+    "suite": "HTTP_ACCESS_CONTROL",
+    "run_id": "20261207T015239Z-94af0371",
+    "started_at_utc": "2026-12-07T01:52:39+00:00",
+    "finished_at_utc": "2026-12-07T01:52:45+00:00",
+    "php_version": "8.4.28",
+    "source_sha256": "1862ab4a8ef233f3e8e22045b934ae4fd9193f1f03a494b480055ceeba7e1aa9",
+    "source_files": [
+        "config/database.php",
+        "config/migrations.php",
+        "config/schema.sqlite.sql",
+        "includes/actions.php",
+        "includes/authorization.php",
+        "includes/core.php",
+        "index.php"
+    ],
+    "isolated": true,
+    "target": "PHP built-in server tại 127.0.0.1; cơ sở dữ liệu SQLite tạm",
+    "scope": "Các ca trong báo cáo gửi HTTP thật vào mã ứng dụng. Dữ liệu đang dùng không được đọc hay chỉnh sửa.",
+    "limitations": "Kết quả áp dụng cho mã nguồn và môi trường kiểm thử này. Cấu hình Apache/XAMPP trên máy đích cần kiểm tra riêng. Không phải kết luận hệ thống không còn mọi lỗ hổng.",
+    "summary": {
+        "total": 61,
+        "passed": 61,
+        "failed": 0,
+        "errors": 0
+    },
+    "cases": [
+        {
+            "id": "AUTH-1",
+            "name": "Đăng nhập tài khoản mẫu admin",
+            "category": "Xác thực",
+            "expected": "HTTP 303 với thông tin hợp lệ",
+            "actual": "HTTP 303; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "AUTH-2",
+            "name": "Đăng nhập tài khoản mẫu admin2",
+            "category": "Xác thực",
+            "expected": "HTTP 303 với thông tin hợp lệ",
+            "actual": "HTTP 303; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "AUTH-3",
+            "name": "Đăng nhập tài khoản mẫu staff",
+            "category": "Xác thực",
+            "expected": "HTTP 303 với thông tin hợp lệ",
+            "actual": "HTTP 303; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "AUTH-4",
+            "name": "Đăng nhập tài khoản mẫu staff2",
+            "category": "Xác thực",
+            "expected": "HTTP 303 với thông tin hợp lệ",
+            "actual": "HTTP 303; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "AUTH-5",
+            "name": "Đăng nhập tài khoản mẫu alice",
+            "category": "Xác thực",
+            "expected": "HTTP 303 với thông tin hợp lệ",
+            "actual": "HTTP 303; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "AUTH-6",
+            "name": "Đăng nhập tài khoản mẫu bob",
+            "category": "Xác thực",
+            "expected": "HTTP 303 với thông tin hợp lệ",
+            "actual": "HTTP 303; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "AUTH-7",
+            "name": "Chưa đăng nhập không mở được hồ sơ",
+            "category": "Xác thực",
+            "expected": "HTTP 303 chuyển về đăng nhập, không lộ nội dung",
+            "actual": "HTTP 303; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": [
+                "GET hồ sơ bằng phiên chưa đăng nhập."
+            ]
+        },
+        {
+            "id": "OWN-1",
+            "name": "Chủ sở hữu xem hồ sơ của mình",
+            "category": "Quyền sở hữu",
+            "expected": "HTTP 200 có nội dung đúng",
+            "actual": "HTTP 200; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "IDOR-1",
+            "name": "Đổi mã URL để đọc hồ sơ người khác",
+            "category": "IDOR",
+            "expected": "HTTP 403 và không có nội dung hồ sơ",
+            "actual": "HTTP 403; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": [
+                "Chỉ thay id trên URL; vẫn giữ cookie của User B."
+            ]
+        },
+        {
+            "id": "IDOR-2",
+            "name": "Danh sách không lộ hồ sơ ngoài quyền",
+            "category": "IDOR",
+            "expected": "HTTP 200; không xuất hiện tiêu đề hồ sơ của User A",
+            "actual": "HTTP 200; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "IDOR-3",
+            "name": "POST sửa trái phép không thay đổi DB",
+            "category": "IDOR",
+            "expected": "HTTP 403; hàng dữ liệu giữ nguyên",
+            "actual": "HTTP 403; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": [
+                "So sánh toàn bộ hàng trước và sau POST."
+            ]
+        },
+        {
+            "id": "IDOR-4",
+            "name": "POST xóa trái phép không xóa dữ liệu",
+            "category": "IDOR",
+            "expected": "HTTP 403; hàng dữ liệu còn nguyên",
+            "actual": "HTTP 403; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "IDOR-5",
+            "name": "Mã hồ sơ không tồn tại không được tiết lộ",
+            "category": "IDOR",
+            "expected": "HTTP 403 như hồ sơ ngoài quyền",
+            "actual": "HTTP 403; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "OWN-2",
+            "name": "Tạo hồ sơ không nhận user_id giả từ trình duyệt",
+            "category": "Quyền sở hữu",
+            "expected": "HTTP 303; chủ sở hữu lấy từ phiên User A",
+            "actual": "HTTP 303; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "OWN-3",
+            "name": "Sửa hồ sơ của mình không chuyển chủ sở hữu",
+            "category": "Quyền sở hữu",
+            "expected": "HTTP 303; nội dung đổi, user_id giữ nguyên",
+            "actual": "HTTP 303; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "CSRF-1",
+            "name": "POST thiếu CSRF bị chặn",
+            "category": "Bảo vệ yêu cầu",
+            "expected": "HTTP 403; dữ liệu không đổi",
+            "actual": "HTTP 403; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "OWN-4",
+            "name": "Xóa hồ sơ yêu cầu xác nhận",
+            "category": "Quyền sở hữu",
+            "expected": "HTTP 422; dữ liệu vẫn tồn tại",
+            "actual": "HTTP 422; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "OWN-5",
+            "name": "Chủ sở hữu xóa hồ sơ sau xác nhận",
+            "category": "Quyền sở hữu",
+            "expected": "HTTP 303; hàng dữ liệu đã bị xóa",
+            "actual": "HTTP 303; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "METHOD-1",
+            "name": "GET không thực hiện thao tác xóa",
+            "category": "Bảo vệ yêu cầu",
+            "expected": "HTTP 200; hồ sơ còn nguyên",
+            "actual": "HTTP 200; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "SHARE-1",
+            "name": "Chủ sở hữu chia sẻ chỉ đọc",
+            "category": "Chia sẻ",
+            "expected": "HTTP 303; có bản ghi chia sẻ",
+            "actual": "HTTP 303; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "SHARE-2",
+            "name": "Người được chia sẻ xem được hồ sơ",
+            "category": "Chia sẻ",
+            "expected": "HTTP 200 và có nội dung",
+            "actual": "HTTP 200; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "SHARE-3",
+            "name": "Quyền đọc không cho phép sửa",
+            "category": "Chia sẻ",
+            "expected": "HTTP 403; dữ liệu không đổi",
+            "actual": "HTTP 403; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "SHARE-4",
+            "name": "Quyền đọc không cho phép xóa",
+            "category": "Chia sẻ",
+            "expected": "HTTP 403; hồ sơ vẫn tồn tại",
+            "actual": "HTTP 403; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "SHARE-5",
+            "name": "Người nhận không tự chia sẻ tiếp",
+            "category": "Chia sẻ",
+            "expected": "HTTP 403; không tạo quyền cho người thứ ba",
+            "actual": "HTTP 403; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "SHARE-6",
+            "name": "Thu hồi chia sẻ có hiệu lực ngay",
+            "category": "Chia sẻ",
+            "expected": "Thu hồi HTTP 303, đọc tiếp HTTP 403",
+            "actual": "HTTP 403; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": [
+                "Không đăng xuất người nhận trước khi kiểm tra thu hồi."
+            ]
+        },
+        {
+            "id": "STAFF-1",
+            "name": "Nhân viên đọc hồ sơ được giao",
+            "category": "Phân công",
+            "expected": "HTTP 200 và có nội dung",
+            "actual": "HTTP 200; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "STAFF-2",
+            "name": "Nhân viên cập nhật hồ sơ được giao",
+            "category": "Phân công",
+            "expected": "HTTP 303; nội dung đổi, chủ sở hữu không đổi",
+            "actual": "HTTP 303; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "STAFF-3",
+            "name": "Nhân viên không xóa hồ sơ người khác",
+            "category": "Phân công",
+            "expected": "HTTP 403; hồ sơ còn nguyên",
+            "actual": "HTTP 403; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "STAFF-4",
+            "name": "Nhân viên không chia sẻ hồ sơ được giao",
+            "category": "Phân công",
+            "expected": "HTTP 403; không phát sinh chia sẻ",
+            "actual": "HTTP 403; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "STAFF-5",
+            "name": "Nhân viên khác không đọc hồ sơ chưa được giao",
+            "category": "Phân công",
+            "expected": "HTTP 403",
+            "actual": "HTTP 403; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "STAFF-6",
+            "name": "Nhân viên vẫn có quyền trên hồ sơ mình tạo",
+            "category": "Phân công",
+            "expected": "HTTP 200 có nội dung riêng",
+            "actual": "HTTP 200; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "RBAC-1",
+            "name": "User không mở trang quản lý tài khoản",
+            "category": "Vai trò",
+            "expected": "HTTP 403",
+            "actual": "HTTP 403; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "RBAC-2",
+            "name": "Staff không mở nhật ký toàn hệ thống",
+            "category": "Vai trò",
+            "expected": "HTTP 403",
+            "actual": "HTTP 403; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "RBAC-3",
+            "name": "User không tự nâng vai trò bằng POST",
+            "category": "Vai trò",
+            "expected": "HTTP 403; vai trò và auth_version không đổi",
+            "actual": "HTTP 403; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "RBAC-4",
+            "name": "Staff không tự nhận hồ sơ bằng POST",
+            "category": "Vai trò",
+            "expected": "HTTP 403; phân công không đổi",
+            "actual": "HTTP 403; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "ADMIN-1",
+            "name": "Admin xem dữ liệu ngoài sở hữu",
+            "category": "Vai trò",
+            "expected": "HTTP 200 có nội dung",
+            "actual": "HTTP 200; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "ADMIN-2",
+            "name": "Admin sửa hồ sơ người khác",
+            "category": "Vai trò",
+            "expected": "HTTP 303; nội dung mới được lưu",
+            "actual": "HTTP 303; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "ADMIN-3",
+            "name": "Admin xóa hồ sơ người khác",
+            "category": "Vai trò",
+            "expected": "HTTP 303; hồ sơ bị xóa",
+            "actual": "HTTP 303; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "ASSIGN-1",
+            "name": "Admin chuyển phân công sang nhân viên khác",
+            "category": "Phân công",
+            "expected": "HTTP 303; nhân viên mới đọc được, nhân viên cũ bị 403",
+            "actual": "HTTP 200; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "ASSIGN-2",
+            "name": "Admin thu hồi phân công có hiệu lực ngay",
+            "category": "Phân công",
+            "expected": "Thu hồi HTTP 303; đọc tiếp HTTP 403",
+            "actual": "HTTP 403; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "ASSIGN-3",
+            "name": "Chỉ được phân công cho tài khoản Staff đang hoạt động",
+            "category": "Phân công",
+            "expected": "HTTP 422; không phân công cho User",
+            "actual": "HTTP 422; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "ASSIGN-4",
+            "name": "Thu hồi phân công không xóa quyền đọc độc lập",
+            "category": "Phân công",
+            "expected": "Vẫn HTTP 200 nhờ chia sẻ; sửa bị HTTP 403",
+            "actual": "HTTP 403; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "RBAC-5",
+            "name": "Đăng ký không nhận vai trò Admin từ form giả",
+            "category": "Vai trò",
+            "expected": "HTTP 303; tài khoản mới luôn là User active",
+            "actual": "HTTP 303; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "ADMIN-4",
+            "name": "Admin không tự hạ quyền của chính mình",
+            "category": "Bảo vệ quản trị",
+            "expected": "HTTP 409; tài khoản vẫn là Admin",
+            "actual": "HTTP 409; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "ADMIN-5",
+            "name": "Admin không tự khóa tài khoản",
+            "category": "Bảo vệ quản trị",
+            "expected": "HTTP 409; trạng thái vẫn active",
+            "actual": "HTTP 409; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "SESSION-1",
+            "name": "Khóa tài khoản vô hiệu hóa phiên cũ",
+            "category": "Phiên đăng nhập",
+            "expected": "Admin HTTP 303; phiên User B bị chuyển về đăng nhập",
+            "actual": "HTTP 303; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": [
+                "Dùng lại cookie đăng nhập trước khi Admin khóa."
+            ]
+        },
+        {
+            "id": "SESSION-2",
+            "name": "Mở khóa không hồi sinh phiên cũ",
+            "category": "Phiên đăng nhập",
+            "expected": "Mở khóa HTTP 303; cookie cũ vẫn cần đăng nhập lại",
+            "actual": "HTTP 303; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "SESSION-3",
+            "name": "Hạ vai trò Staff thu hồi quyền trong phiên cũ",
+            "category": "Phiên đăng nhập",
+            "expected": "HTTP 303 ở phiên cũ; đăng nhập lại không được sửa hồ sơ từng được giao",
+            "actual": "HTTP 403; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "SESSION-4",
+            "name": "Đổi mật khẩu thu hồi các phiên đăng nhập khác",
+            "category": "Phiên đăng nhập",
+            "expected": "Đổi mật khẩu HTTP 303; phiên thứ hai bị chuyển về đăng nhập",
+            "actual": "HTTP 303; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": [
+                "Hai cookie độc lập cùng một tài khoản; không đưa mật khẩu vào báo cáo."
+            ]
+        },
+        {
+            "id": "REPORT-1",
+            "name": "Người dùng gửi báo cáo truy cập trái quyền",
+            "category": "Báo cáo",
+            "expected": "HTTP 303; báo cáo thuộc người đang đăng nhập",
+            "actual": "HTTP 303; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "REPORT-2",
+            "name": "Báo cáo của người khác không lộ trong danh sách",
+            "category": "Báo cáo",
+            "expected": "HTTP 200; không có tiêu đề báo cáo riêng User A",
+            "actual": "HTTP 200; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "REPORT-3",
+            "name": "User không tự đánh dấu xử lý báo cáo",
+            "category": "Báo cáo",
+            "expected": "HTTP 403; trạng thái báo cáo vẫn open",
+            "actual": "HTTP 403; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "REPORT-4",
+            "name": "Admin xử lý được báo cáo",
+            "category": "Báo cáo",
+            "expected": "HTTP 303; trạng thái resolved",
+            "actual": "HTTP 303; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "SHARE-7",
+            "name": "Khóa chủ hồ sơ tạm dừng quyền chia sẻ",
+            "category": "Chia sẻ",
+            "expected": "Người nhận đọc HTTP 403 khi chủ sở hữu bị khóa",
+            "actual": "HTTP 403; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "AUDIT-1",
+            "name": "Máy chủ ghi nhật ký các yêu cầu bị từ chối",
+            "category": "Nhật ký",
+            "expected": "Có DENIED, DENIED_CSRF và người thực hiện",
+            "actual": "DENIED của User B: 11; DENIED_CSRF: 1",
+            "status": "PASS",
+            "evidence": [
+                "Đọc nhật ký trong DB kiểm thử sau các yêu cầu HTTP thực tế."
+            ]
+        },
+        {
+            "id": "AUDIT-2",
+            "name": "Admin xem được nhật ký toàn hệ thống",
+            "category": "Nhật ký",
+            "expected": "HTTP 200 và có sự kiện DENIED",
+            "actual": "HTTP 200; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "LEGACY-1",
+            "name": "Endpoint mô phỏng cũ không tạo kết quả PASS giả",
+            "category": "Kết quả kiểm thử",
+            "expected": "POST action=test trả 403; bảng mô phỏng không thêm dữ liệu",
+            "actual": "HTTP 403; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": [
+                "Gửi trực tiếp action cũ cùng CSRF hợp lệ vẫn bị từ chối."
+            ]
+        },
+        {
+            "id": "LEGACY-2",
+            "name": "Tham số secure trên URL không sinh kết quả kiểm thử",
+            "category": "Kết quả kiểm thử",
+            "expected": "HTTP 200 chỉ hiển thị hướng dẫn; không ghi kết quả mô phỏng",
+            "actual": "HTTP 200; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": []
+        },
+        {
+            "id": "LOGIN-1",
+            "name": "Giới hạn năm lần đăng nhập sai theo tài khoản",
+            "category": "Xác thực",
+            "expected": "Năm lần sai HTTP 422; lần thứ sáu HTTP 429",
+            "actual": "HTTP 429; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": [
+                "Năm phản hồi đầu: 422, 422, 422, 422, 422; giữ cùng một tài khoản và IP."
+            ]
+        },
+        {
+            "id": "LOGIN-2",
+            "name": "Tài khoản hợp lệ khác vẫn đăng nhập được trên localhost",
+            "category": "Xác thực",
+            "expected": "HTTP 303 khi chưa chạm ngưỡng giới hạn IP",
+            "actual": "HTTP 303; đối chiếu dữ liệu: đạt",
+            "status": "PASS",
+            "evidence": [
+                "Cùng IP 127.0.0.1; tài khoản khác có thông tin đăng nhập hợp lệ."
+            ]
+        },
+        {
+            "id": "INTEGRITY-1",
+            "name": "Các phép thử không làm hỏng khóa ngoại",
+            "category": "Tính toàn vẹn",
+            "expected": "PRAGMA foreign_key_check trả về 0 lỗi",
+            "actual": "Lỗi khóa ngoại: 0",
+            "status": "PASS",
+            "evidence": []
+        }
+    ]
+}

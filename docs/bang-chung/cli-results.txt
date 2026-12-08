@@ -1,0 +1,7 @@
+[PASS] CLI promotion changes role and revokes existing sessions
+[PASS] Leaving Staff revokes assigned-record grant in the same transaction
+[PASS] Existing credential and profile preserved
+[PASS] Other staff assignment unaffected
+[PASS] Later return to Staff cannot revive old assignment
+[PASS] Foreign key validity retained
+CLI policy: 6 PASS, 0 FAIL.

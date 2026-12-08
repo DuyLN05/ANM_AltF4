@@ -1,0 +1,12 @@
+Options -Indexes
+DirectoryIndex index.php
+Require local
+
+# Only index.php is an HTTP entry point. Internal include/CLI files stay private.
+<FilesMatch "(?i)^(?!index\.php$).*\.(php|phtml|phar)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "(?i)\.(sqlite|sqlite3|db|sql|bak|log|ini|md|txt|json|csv|zip|bat|ps1)$">
+    Require all denied
+</FilesMatch>
+
