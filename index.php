@@ -45,6 +45,9 @@ try {
         if (!is_string($csrf) || !hash_equals($_SESSION['csrf'], $csrf)) {
             throw new AppError('Phiên biểu mẫu không hợp lệ. Tải lại trang và thực hiện lại thao tác.', 403, 'DENIED_CSRF', ['page' => $p]);
         }
+        if (!$me && $p === 'login' && ($_POST['action'] ?? '') === 'recover_password') {
+            require __DIR__.'/includes/recover.php';
+        }
         $next = handleAction();
         if ($next !== null) {
             go($next[0], $next[1] ?? []);

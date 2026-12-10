@@ -272,7 +272,7 @@ function renderHttpError(AppError $error): void
     http_response_code($error->status);
     $title = [403 => 'Truy cập bị từ chối', 404 => 'Không tìm thấy trang', 409 => 'Thao tác chưa được phép', 422 => 'Thông tin chưa hợp lệ', 500 => 'Không thực hiện được yêu cầu'][$error->status] ?? 'Yêu cầu chưa hoàn tất';
     echo '<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'
-        . e($title) . ' | SecureAccess</title><link rel="stylesheet" href="assets/css/secureaccess-v3.css"><link rel="stylesheet" href="assets/css/coursework.css"><link rel="stylesheet" href="assets/css/access-plus.css"></head><body class="error-page"><main><section class="sa-error"><img class="sa-error-art" src="assets/images/dashboard-access.svg" alt=""><p class="eyebrow">SECUREACCESS / ' . $error->status . '</p><h1>'
+        . e($title) . ' | SecureAccess</title><link rel="stylesheet" href="assets/css/secureaccess-v3.css"><link rel="stylesheet" href="assets/css/coursework.css"><link rel="stylesheet" href="assets/css/access-plus.css"><link rel="stylesheet" href="assets/css/v6.css?v=6"><script src="assets/js/v6.js?v=6" defer></script></head><body class="error-page"><main><section class="sa-error"><img class="sa-error-art" src="assets/images/dashboard-access.svg" alt=""><p class="eyebrow">SECUREACCESS / ' . $error->status . '</p><h1>'
         . e($title) . '</h1><p>' . e($error->getMessage()) . '</p><a class="button-link" href="index.php">Về trang chính</a>' . ($error->status===403 && $me ? ' <a class="button-link" href="index.php?p=requests">Yêu cầu cấp quyền</a>' : '') . '</section></main></body></html>';
 }
 

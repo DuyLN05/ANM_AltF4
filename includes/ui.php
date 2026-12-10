@@ -151,6 +151,8 @@ function render_layout(string $p, string $message = '', string $flash = ''): voi
     <link rel="stylesheet" href="assets/css/coursework.css">
     <link rel="stylesheet" href="assets/css/access-plus.css">
     <link rel="stylesheet" href="assets/css/v5.css?v=5">
+    <link rel="stylesheet" href="assets/css/v6.css?v=6">
+    <script src="assets/js/v6.js?v=6" defer></script>
     <script src="assets/js/app.js" defer></script>
     <script src="assets/js/v5.js?v=5" defer></script>
 </head>
