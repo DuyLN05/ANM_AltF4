@@ -1,0 +1,142 @@
+
+.auth-inner .sa-recovery{margin:14px 0;color:#c0d4e8}.sa-recovery summary{cursor:pointer;text-align:right;color:#79dcff;font-weight:600}.sa-recovery p{margin:12px 0}.sa-recovery summary:focus-visible{outline:2px solid #79dcff}
+/* SecureAccess V6 • Cyber Intelligence | local assets, no inline styles */
+body.sa6{--sa6-cyan:#70f5ed;--sa6-violet:#a28aff}
+.sa6.auth-page .auth-panel{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 15% 20%,#163459 0,transparent 50%),radial-gradient(ellipse at 90% 80%,#30204c 0,transparent 60%),#070d1c}
+.sa6.auth-page .auth-inner{overflow:hidden;border-color:#5879a0;background:linear-gradient(135deg,#1c3448d9,#101827e8 60%,#251c39e0);box-shadow:0 0 42px #699dff25,0 24px 75px #0008;backdrop-filter:blur(18px)}
+.sa6.auth-page .auth-inner:before{content:"";position:absolute;inset:-70%;background:linear-gradient(120deg,transparent 45%,#ddf5ff0b 48%,#ddf5ff15 50%,transparent 53%);pointer-events:none;animation:sa6-sheen 9s ease-in-out infinite;z-index:-1}
+@keyframes sa6-sheen{0%,100%{transform:translateX(-36%)}55%{transform:translateX(36%)}}
+.sa6-orbits{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:-1;overflow:hidden}
+.sa6-orbits i{position:absolute;width:82%;height:38%;border-radius:50%;border:1px solid #a18aff66;box-shadow:0 0 18px #8a70fa33;animation:sa6-spin 21s linear infinite}
+.sa6-orbits i:nth-child(2){width:95%;height:25%;border-color:#60e8ff50;animation-duration:29s;animation-direction:reverse}
+.sa6-orbits i:nth-child(3){width:70%;height:60%;animation-duration:37s;opacity:.5}
+.sa6-orbits i:after{content:"";position:absolute;top:0;left:50%;width:9px;height:9px;background:#d1c4ff;border-radius:50%;box-shadow:0 0 22px 6px #a38aff}
+@keyframes sa6-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.sa6 .auth-inner input:focus,.sa6 .sa6-password:focus-within{border-color:var(--sa6-cyan);box-shadow:0 0 0 2px #63e8ff2b,0 0 20px #896aff4d}
+.sa6-password{display:flex!important;position:relative;align-items:center;min-width:0;width:100%;border-radius:10px}
+.sa6-password input{width:100%;min-width:0;padding-right:59px!important}
+.sa6 .sa6-eye{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:46px;height:39px;min-width:0;padding:3px;display:grid;place-items:center;background:#152940;border:1px solid #42628b;border-radius:9px;color:#a8bdde;cursor:pointer;box-shadow:none;transition:background .2s,color .2s,box-shadow .2s}
+.sa6 .sa6-eye svg{width:31px;height:23px;overflow:visible;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.sa6-eye .sa6-pupil{fill:currentColor;stroke:none;transform-origin:24px 16px;transition:transform .25s}
+.sa6-eye .sa6-glint{fill:#e9ffff}
+.sa6-eye .sa6-slash{stroke:#a6abc1;transition:opacity .2s}
+.sa6 .revealed .sa6-eye{color:#78fff4;background:#123b45;border-color:#64e5e0;box-shadow:0 0 15px #5df6ef55}
+
+.sa6 .revealed .sa6-eye .sa6-slash{opacity:0}
+.sa6 .revealed .sa6-pupil{animation:sa6-eye-watch 2.6s ease-in-out infinite}
+@keyframes sa6-eye-watch{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.sa6 .sa6-eye:focus-visible,.sa6-motion:focus-visible{outline:2px solid #b8fff8;outline-offset:3px}
+.sa6.auth-page .auth-inner button.primary{background:linear-gradient(110deg,#438eef,#6ae6e6,#aa92ff);background-size:200% 100%;color:#071b2c;box-shadow:0 0 24px #57dcf444;font-weight:800;animation:sa6-gradient 6s ease-in-out infinite alternate}
+@keyframes sa6-gradient{to{background-position:100% 0}}
+.sa6-console{margin-top:14px;border:1px solid #395477;border-radius:12px;overflow:hidden;background:#060d19;text-align:left;font:11px/1.65 Consolas,monospace;color:#9df5d0}
+.sa6-console-head{padding:7px 10px;background:#18283d;color:#a8bfdc;letter-spacing:.08em}.sa6-lamps{color:#78ded6;margin-right:8px}
+.sa6-log{padding:10px;min-height:54px}
+.sa6-submitting .sa6-log:before{content:"";display:inline-block;width:13px;height:13px;border:2px solid #5c6b8c;border-top-color:#70f5ed;border-radius:50%;margin-right:9px;vertical-align:middle;animation:sa6-spin .8s linear infinite}
+.sa6 .hero{background:radial-gradient(ellipse at 55% 40%,#123a5b,transparent 60%),radial-gradient(ellipse at 85% 80%,#26204d,transparent 70%),#080f20}
+.sa6 .shield-art>img{filter:drop-shadow(0 0 26px #65d9ff55)}
+.sa6 .v5-metric,.sa6 .v5-hero-card{border-color:#386180}
+.sa6-session{padding:9px 14px;margin-bottom:12px;border:1px solid #328e83;border-radius:10px;color:#93ead1;background:#12372c99;font-size:12px;font-weight:600}
+.sa6 .v5-metrics .v5-metric{animation:sa6-enter .65s ease-out both}
+.sa6 .v5-metrics .v5-metric:nth-child(2){animation-delay:.07s}.sa6 .v5-metrics .v5-metric:nth-child(3){animation-delay:.14s}.sa6 .v5-metrics .v5-metric:nth-child(4){animation-delay:.21s}
+.sa6 .v5-donut{animation:sa6-enter .8s ease-out both}
+@keyframes sa6-enter{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.sa6-denied{border-color:#e66a83!important;box-shadow:0 0 35px #fb718522!important;animation:sa6-shake .45s ease-out}
+@keyframes sa6-shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.sa6 .sa6-motion{position:fixed;bottom:12px;right:12px;z-index:40;border:1px solid #47647e;background:#102236;color:#c8deed;padding:8px 12px;border-radius:18px;font-size:11px;min-width:0}
+.sa6-paused *,.sa6-paused *:before,.sa6-paused *:after{animation-play-state:paused!important}
+@media(max-width:520px){.sa6 .sa6-motion{position:relative;display:block;margin:12px 14px 14px auto;bottom:auto;right:auto}.sa6 .auth-inner{padding:21px 17px}}
+@media(prefers-reduced-motion:reduce){.sa6 *,.sa6 *:before,.sa6 *:after{animation:none!important;transition:none!important}.sa6 .sa6-motion{display:none}}
+.sa6-paused .v5-metric,.sa6-paused .v5-donut,.sa6-paused .v5-content{animation:none!important}
+/* Nền xanh đêm và lưới mờ chạy liền qua cả hai cột */
+.sa6.auth-page .auth {
+    background-color: #0c192d;
+    background-image:
+        linear-gradient(rgba(130, 177, 216, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(130, 177, 216, 0.035) 1px, transparent 1px),
+        linear-gradient(180deg, #122a42 0%, #0c192d 65%, #14192f 100%);
+    background-size: 44px 44px, 44px 44px, 100% 100%;
+}
+
+.sa6.auth-page .auth-panel,
+.sa6.auth-page .hero {
+    background: transparent;
+    border: 0;
+}
+
+/* Bỏ lớp lưới và lớp sáng riêng của cột chiếc khiên */
+.sa6.auth-page .hero::before,
+.sa6.auth-page .hero::after {
+    content: none;
+}
+
+/* Khung đăng nhập kết thúc ở dòng “Chưa có tài khoản? Đăng ký” */
+.sa6.auth-page .auth-footer,
+.sa6.auth-page .sa6-console {
+    display: none;
+}
+
+/* Dưới hình khiên chỉ giữ tiêu đề chính */
+.sa6.auth-page .hero-inner > p,
+.sa6.auth-page .hero-features {
+    display: none;
+}
+body.v5.auth-page .auth.login-centered {
+  --login-border:#41617b; box-sizing:border-box;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(16px,4vw,64px);
+  background: radial-gradient(ellipse at top,#11334b,#081828 74%);
+}
+body.v5.auth-page .auth.login-centered .auth-panel {
+    display: grid; place-items: center; width: 100%; min-height: 0;
+    padding: 0; overflow: visible; background: transparent;
+  }
+
+body.v5.auth-page .auth.login-centered .hero, body.v5.auth-page .auth.login-centered .sa6-orbits, body.v5.auth-page .auth.login-centered .auth-footer, body.v5.auth-page .auth.login-centered .sa6-console,
+  body.v5.auth-page .auth.login-centered .eyebrow, body.v5.auth-page .auth.login-centered .auth-inner > .muted { display: none; }
+
+body.v5.auth-page .auth.login-centered .auth-inner {
+    position: relative; isolation: isolate; width: min(100%,960px); max-width: none;
+    padding: clamp(28px,3vw,48px) clamp(20px,9vw,150px);
+    border: 1px solid #47778b; border-radius: 20px;
+    background: linear-gradient(130deg,#142e43,#101d30 68%,#1a233c);
+    box-shadow: 0 22px 70px #02091866;
+  }
+
+body.v5.auth-page .auth.login-centered .auth-inner::before {
+    content: ""; position: absolute; inset: 0 0 auto auto; width: 19%; height: 32%;
+    background: url("../images/v5-hero.svg") center/contain no-repeat;
+    opacity: .3; z-index: -1; animation: none; transform: none; pointer-events: none;
+    button.sa6-motion {
+    display: none !important;
+}
+  }
+
+body.v5.auth-page .auth.login-centered .brand { display: flex; justify-content: center; width: fit-content; margin: 0 auto 18px; }
+
+body.v5.auth-page .auth.login-centered h1 { text-align: center; font-size: clamp(27px,3.4vw,48px); margin: 0 0 24px; line-height: 1.15; }
+
+body.v5.auth-page .auth.login-centered .field { display: block; margin: 0 0 16px; }
+
+body.v5.auth-page .auth.login-centered .field > span:first-child { display: block; margin-bottom: 6px; }
+
+body.v5.auth-page .auth.login-centered input { margin: 0; width: 100%; min-height: 48px; background: #091827; border: 1px solid var(--login-border); color: #f1f7ff; }
+
+body.v5.auth-page .auth.login-centered .sa6-eye { margin: 0; width: 44px; min-height: 40px; background: transparent; border: 0; }
+
+body.v5.auth-page .auth.login-centered button.primary {
+    width: 100%; min-height: 48px; margin: 4px 0 0; border: 0;
+    color: #062335; background: linear-gradient(105deg,#5ccdf6,#61eceb,#76c7ff);
+    animation: none; font-weight: 750;
+  }
+
+body.v5.auth-page .auth.login-centered .auth-switch { margin: 16px 0 0; text-align: center; }
+body.v5.auth-page .auth.login-centered .brand small {display:block;}
+body.v5.auth-page .auth.login-centered .auth-inner {box-sizing:border-box;border-color:#4cbacc;}
+body.v5.auth-page .auth.login-centered .sa-recovery summary {list-style:none;text-align:right;}
+body.v5.auth-page .auth.login-centered .sa-recovery summary::-webkit-details-marker {display:none;}
+body.v5.auth-page .auth.login-centered .sa-recovery[open] summary {margin-bottom:12px;}
+@media(max-width:580px){body.v5.auth-page .auth.login-centered .auth-inner:before{opacity:.14;} }

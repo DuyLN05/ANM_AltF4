@@ -1,5 +1,39 @@
-/private/*
-!/private/.htaccess
+# Database SQLite
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-wal
+*.sqlite-shm
+*.db-wal
+*.db-shm
+
+# Thong tin bao mat
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*TaiKhoanMau*.txt
+*TAI_KHOAN_MAU*.txt
+
+# Du lieu va ban sao luu
+/data/
+/storage/
+/backup/
+/backups/
+*.bak
+
+# Nhat ky he thong
 *.log
+/logs/
+
+# File nen
+*.zip
+*.rar
+
+# Cau hinh VS Code
 .vscode/
-.idea/
+
+# File he thong
+.DS_Store
+Thumbs.db

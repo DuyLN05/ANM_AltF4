@@ -1,0 +1,28 @@
+SECUREACCESS V5 — SECURITY PLATFORM
+==================================
+Bản V5 được xây dựng trực tiếp từ SecureAccess_AccessPlus_NangCap.zip.
+
+CÀI ĐẶT TRÊN XAMPP WINDOWS
+1. Stop Apache trong XAMPP.
+2. Sao lưu C:\xampp\htdocs\SecureAccess và C:\xampp\secureaccess_data ra ngoài htdocs.
+3. Di chuyển thư mục mã nguồn cũ ra ngoài htdocs. Giải nén thư mục SecureAccess mới vào C:\xampp\htdocs\SecureAccess. Kiểm tra index.php nằm ngay trong thư mục này.
+4. Nếu đã khởi tạo Access Plus thành công, không cần nâng cấp cơ sở dữ liệu lần nữa. Nếu đang ở bản cũ hơn hoặc cài mới, chạy KHOI_TAO_NANG_CAP.bat theo README.md trước khi Start Apache.
+5. Start Apache. Truy cập http://localhost/SecureAccess/ và nhấn Ctrl+F5.
+6. Đăng nhập bằng tài khoản và mật khẩu hiện tại. Không chạy lại TAO_TAI_KHOAN_MAU.bat nếu đã có tài khoản mẫu.
+7. Chạy KIEM_THU.bat để xác nhận phân quyền trên môi trường máy bạn.
+
+THAY ĐỔI GIAO DIỆN
+- Admin: tổng quan tài khoản, hồ sơ, yêu cầu cần duyệt và báo cáo toàn hệ thống.
+- Staff: hồ sơ được giao, hồ sơ riêng, yêu cầu và thông báo cá nhân.
+- User: hồ sơ riêng, hồ sơ chia sẻ, yêu cầu và thông báo cá nhân.
+- Biểu đồ lấy từ các sự kiện RECORD_READ và DENIED* thực tế; không phải điểm an toàn. Phân loại hồ sơ trong danh sách tối đa 200 hồ sơ mà tài khoản được truy cập.
+- Ảnh đại diện sinh từ tên hiển thị (không tải ảnh chân dung, không lưu thêm dữ liệu cá nhân).
+- Hạt sáng, minh họa SVG có chiều sâu, chuyển động nhẹ, ưu tiên giảm chuyển động của thiết bị.
+- Responsive: trên màn hình nhỏ có nút mở menu. Website vẫn giới hạn localhost theo Access Plus, không tự mở mạng LAN hay Internet. Dùng F12 rồi Ctrl+Shift+M để xem kích thước điện thoại trên máy tính.
+- Chuông hiển thị số thông báo chưa đọc của tài khoản hiện tại khi tải trang.
+
+BẢO TOÀN DỮ LIỆU
+Không chứa cơ sở dữ liệu, mật khẩu, tài khoản mẫu thực tế, khóa bí mật hay thư mục lưu trữ cá nhân. Không đổi cấu trúc SQLite, router, logic xác thực, phiên, quyền sở hữu, kiểm tra quyền, upload/download hay chức năng Access Plus. Không phụ thuộc CDN.
+
+KIỂM TRA V5
+PHP và JS qua kiểm tra cú pháp; kiểm tra render HTML bằng fixture giả lập và Chromium (assets được nhúng chỉ trong bộ render xem trước ngoài ZIP) với 8 trang ở 1440px và 390px, kiểm tra tràn ngang và menu mobile. Chưa chạy toàn bộ HTTP/backend V5 vì môi trường đóng gói thiếu pdo_sqlite. Kiểm thử Access Plus cũ được giữ nguyên, không được xem là kết quả mới của V5. Chạy KIEM_THU.bat tại XAMPP để có kết quả thực tế.

@@ -1,0 +1,62 @@
+﻿Mã,"Kịch bản",Nhóm,"Mong đợi","Thực tế","Kết quả","Bằng chứng"
+AUTH-1,"Đăng nhập tài khoản mẫu admin","Xác thực","HTTP 303 với thông tin hợp lệ","HTTP 303; đối chiếu dữ liệu: đạt",PASS,
+AUTH-2,"Đăng nhập tài khoản mẫu admin2","Xác thực","HTTP 303 với thông tin hợp lệ","HTTP 303; đối chiếu dữ liệu: đạt",PASS,
+AUTH-3,"Đăng nhập tài khoản mẫu staff","Xác thực","HTTP 303 với thông tin hợp lệ","HTTP 303; đối chiếu dữ liệu: đạt",PASS,
+AUTH-4,"Đăng nhập tài khoản mẫu staff2","Xác thực","HTTP 303 với thông tin hợp lệ","HTTP 303; đối chiếu dữ liệu: đạt",PASS,
+AUTH-5,"Đăng nhập tài khoản mẫu alice","Xác thực","HTTP 303 với thông tin hợp lệ","HTTP 303; đối chiếu dữ liệu: đạt",PASS,
+AUTH-6,"Đăng nhập tài khoản mẫu bob","Xác thực","HTTP 303 với thông tin hợp lệ","HTTP 303; đối chiếu dữ liệu: đạt",PASS,
+AUTH-7,"Chưa đăng nhập không mở được hồ sơ","Xác thực","HTTP 303 chuyển về đăng nhập, không lộ nội dung","HTTP 303; đối chiếu dữ liệu: đạt",PASS,"GET hồ sơ bằng phiên chưa đăng nhập."
+OWN-1,"Chủ sở hữu xem hồ sơ của mình","Quyền sở hữu","HTTP 200 có nội dung đúng","HTTP 200; đối chiếu dữ liệu: đạt",PASS,
+IDOR-1,"Đổi mã URL để đọc hồ sơ người khác",IDOR,"HTTP 403 và không có nội dung hồ sơ","HTTP 403; đối chiếu dữ liệu: đạt",PASS,"Chỉ thay id trên URL; vẫn giữ cookie của User B."
+IDOR-2,"Danh sách không lộ hồ sơ ngoài quyền",IDOR,"HTTP 200; không xuất hiện tiêu đề hồ sơ của User A","HTTP 200; đối chiếu dữ liệu: đạt",PASS,
+IDOR-3,"POST sửa trái phép không thay đổi DB",IDOR,"HTTP 403; hàng dữ liệu giữ nguyên","HTTP 403; đối chiếu dữ liệu: đạt",PASS,"So sánh toàn bộ hàng trước và sau POST."
+IDOR-4,"POST xóa trái phép không xóa dữ liệu",IDOR,"HTTP 403; hàng dữ liệu còn nguyên","HTTP 403; đối chiếu dữ liệu: đạt",PASS,
+IDOR-5,"Mã hồ sơ không tồn tại không được tiết lộ",IDOR,"HTTP 403 như hồ sơ ngoài quyền","HTTP 403; đối chiếu dữ liệu: đạt",PASS,
+OWN-2,"Tạo hồ sơ không nhận user_id giả từ trình duyệt","Quyền sở hữu","HTTP 303; chủ sở hữu lấy từ phiên User A","HTTP 303; đối chiếu dữ liệu: đạt",PASS,
+OWN-3,"Sửa hồ sơ của mình không chuyển chủ sở hữu","Quyền sở hữu","HTTP 303; nội dung đổi, user_id giữ nguyên","HTTP 303; đối chiếu dữ liệu: đạt",PASS,
+CSRF-1,"POST thiếu CSRF bị chặn","Bảo vệ yêu cầu","HTTP 403; dữ liệu không đổi","HTTP 403; đối chiếu dữ liệu: đạt",PASS,
+OWN-4,"Xóa hồ sơ yêu cầu xác nhận","Quyền sở hữu","HTTP 422; dữ liệu vẫn tồn tại","HTTP 422; đối chiếu dữ liệu: đạt",PASS,
+OWN-5,"Chủ sở hữu xóa hồ sơ sau xác nhận","Quyền sở hữu","HTTP 303; hàng dữ liệu đã bị xóa","HTTP 303; đối chiếu dữ liệu: đạt",PASS,
+METHOD-1,"GET không thực hiện thao tác xóa","Bảo vệ yêu cầu","HTTP 200; hồ sơ còn nguyên","HTTP 200; đối chiếu dữ liệu: đạt",PASS,
+SHARE-1,"Chủ sở hữu chia sẻ chỉ đọc","Chia sẻ","HTTP 303; có bản ghi chia sẻ","HTTP 303; đối chiếu dữ liệu: đạt",PASS,
+SHARE-2,"Người được chia sẻ xem được hồ sơ","Chia sẻ","HTTP 200 và có nội dung","HTTP 200; đối chiếu dữ liệu: đạt",PASS,
+SHARE-3,"Quyền đọc không cho phép sửa","Chia sẻ","HTTP 403; dữ liệu không đổi","HTTP 403; đối chiếu dữ liệu: đạt",PASS,
+SHARE-4,"Quyền đọc không cho phép xóa","Chia sẻ","HTTP 403; hồ sơ vẫn tồn tại","HTTP 403; đối chiếu dữ liệu: đạt",PASS,
+SHARE-5,"Người nhận không tự chia sẻ tiếp","Chia sẻ","HTTP 403; không tạo quyền cho người thứ ba","HTTP 403; đối chiếu dữ liệu: đạt",PASS,
+SHARE-6,"Thu hồi chia sẻ có hiệu lực ngay","Chia sẻ","Thu hồi HTTP 303, đọc tiếp HTTP 403","HTTP 403; đối chiếu dữ liệu: đạt",PASS,"Không đăng xuất người nhận trước khi kiểm tra thu hồi."
+STAFF-1,"Nhân viên đọc hồ sơ được giao","Phân công","HTTP 200 và có nội dung","HTTP 200; đối chiếu dữ liệu: đạt",PASS,
+STAFF-2,"Nhân viên cập nhật hồ sơ được giao","Phân công","HTTP 303; nội dung đổi, chủ sở hữu không đổi","HTTP 303; đối chiếu dữ liệu: đạt",PASS,
+STAFF-3,"Nhân viên không xóa hồ sơ người khác","Phân công","HTTP 403; hồ sơ còn nguyên","HTTP 403; đối chiếu dữ liệu: đạt",PASS,
+STAFF-4,"Nhân viên không chia sẻ hồ sơ được giao","Phân công","HTTP 403; không phát sinh chia sẻ","HTTP 403; đối chiếu dữ liệu: đạt",PASS,
+STAFF-5,"Nhân viên khác không đọc hồ sơ chưa được giao","Phân công","HTTP 403","HTTP 403; đối chiếu dữ liệu: đạt",PASS,
+STAFF-6,"Nhân viên vẫn có quyền trên hồ sơ mình tạo","Phân công","HTTP 200 có nội dung riêng","HTTP 200; đối chiếu dữ liệu: đạt",PASS,
+RBAC-1,"User không mở trang quản lý tài khoản","Vai trò","HTTP 403","HTTP 403; đối chiếu dữ liệu: đạt",PASS,
+RBAC-2,"Staff không mở nhật ký toàn hệ thống","Vai trò","HTTP 403","HTTP 403; đối chiếu dữ liệu: đạt",PASS,
+RBAC-3,"User không tự nâng vai trò bằng POST","Vai trò","HTTP 403; vai trò và auth_version không đổi","HTTP 403; đối chiếu dữ liệu: đạt",PASS,
+RBAC-4,"Staff không tự nhận hồ sơ bằng POST","Vai trò","HTTP 403; phân công không đổi","HTTP 403; đối chiếu dữ liệu: đạt",PASS,
+ADMIN-1,"Admin xem dữ liệu ngoài sở hữu","Vai trò","HTTP 200 có nội dung","HTTP 200; đối chiếu dữ liệu: đạt",PASS,
+ADMIN-2,"Admin sửa hồ sơ người khác","Vai trò","HTTP 303; nội dung mới được lưu","HTTP 303; đối chiếu dữ liệu: đạt",PASS,
+ADMIN-3,"Admin xóa hồ sơ người khác","Vai trò","HTTP 303; hồ sơ bị xóa","HTTP 303; đối chiếu dữ liệu: đạt",PASS,
+ASSIGN-1,"Admin chuyển phân công sang nhân viên khác","Phân công","HTTP 303; nhân viên mới đọc được, nhân viên cũ bị 403","HTTP 200; đối chiếu dữ liệu: đạt",PASS,
+ASSIGN-2,"Admin thu hồi phân công có hiệu lực ngay","Phân công","Thu hồi HTTP 303; đọc tiếp HTTP 403","HTTP 403; đối chiếu dữ liệu: đạt",PASS,
+ASSIGN-3,"Chỉ được phân công cho tài khoản Staff đang hoạt động","Phân công","HTTP 422; không phân công cho User","HTTP 422; đối chiếu dữ liệu: đạt",PASS,
+ASSIGN-4,"Thu hồi phân công không xóa quyền đọc độc lập","Phân công","Vẫn HTTP 200 nhờ chia sẻ; sửa bị HTTP 403","HTTP 403; đối chiếu dữ liệu: đạt",PASS,
+RBAC-5,"Đăng ký không nhận vai trò Admin từ form giả","Vai trò","HTTP 303; tài khoản mới luôn là User active","HTTP 303; đối chiếu dữ liệu: đạt",PASS,
+ADMIN-4,"Admin không tự hạ quyền của chính mình","Bảo vệ quản trị","HTTP 409; tài khoản vẫn là Admin","HTTP 409; đối chiếu dữ liệu: đạt",PASS,
+ADMIN-5,"Admin không tự khóa tài khoản","Bảo vệ quản trị","HTTP 409; trạng thái vẫn active","HTTP 409; đối chiếu dữ liệu: đạt",PASS,
+SESSION-1,"Khóa tài khoản vô hiệu hóa phiên cũ","Phiên đăng nhập","Admin HTTP 303; phiên User B bị chuyển về đăng nhập","HTTP 303; đối chiếu dữ liệu: đạt",PASS,"Dùng lại cookie đăng nhập trước khi Admin khóa."
+SESSION-2,"Mở khóa không hồi sinh phiên cũ","Phiên đăng nhập","Mở khóa HTTP 303; cookie cũ vẫn cần đăng nhập lại","HTTP 303; đối chiếu dữ liệu: đạt",PASS,
+SESSION-3,"Hạ vai trò Staff thu hồi quyền trong phiên cũ","Phiên đăng nhập","HTTP 303 ở phiên cũ; đăng nhập lại không được sửa hồ sơ từng được giao","HTTP 403; đối chiếu dữ liệu: đạt",PASS,
+SESSION-4,"Đổi mật khẩu thu hồi các phiên đăng nhập khác","Phiên đăng nhập","Đổi mật khẩu HTTP 303; phiên thứ hai bị chuyển về đăng nhập","HTTP 303; đối chiếu dữ liệu: đạt",PASS,"Hai cookie độc lập cùng một tài khoản; không đưa mật khẩu vào báo cáo."
+REPORT-1,"Người dùng gửi báo cáo truy cập trái quyền","Báo cáo","HTTP 303; báo cáo thuộc người đang đăng nhập","HTTP 303; đối chiếu dữ liệu: đạt",PASS,
+REPORT-2,"Báo cáo của người khác không lộ trong danh sách","Báo cáo","HTTP 200; không có tiêu đề báo cáo riêng User A","HTTP 200; đối chiếu dữ liệu: đạt",PASS,
+REPORT-3,"User không tự đánh dấu xử lý báo cáo","Báo cáo","HTTP 403; trạng thái báo cáo vẫn open","HTTP 403; đối chiếu dữ liệu: đạt",PASS,
+REPORT-4,"Admin xử lý được báo cáo","Báo cáo","HTTP 303; trạng thái resolved","HTTP 303; đối chiếu dữ liệu: đạt",PASS,
+SHARE-7,"Khóa chủ hồ sơ tạm dừng quyền chia sẻ","Chia sẻ","Người nhận đọc HTTP 403 khi chủ sở hữu bị khóa","HTTP 403; đối chiếu dữ liệu: đạt",PASS,
+AUDIT-1,"Máy chủ ghi nhật ký các yêu cầu bị từ chối","Nhật ký","Có DENIED, DENIED_CSRF và người thực hiện","DENIED của User B: 11; DENIED_CSRF: 1",PASS,"Đọc nhật ký trong DB kiểm thử sau các yêu cầu HTTP thực tế."
+AUDIT-2,"Admin xem được nhật ký toàn hệ thống","Nhật ký","HTTP 200 và có sự kiện DENIED","HTTP 200; đối chiếu dữ liệu: đạt",PASS,
+LEGACY-1,"Endpoint mô phỏng cũ không tạo kết quả PASS giả","Kết quả kiểm thử","POST action=test trả 403; bảng mô phỏng không thêm dữ liệu","HTTP 403; đối chiếu dữ liệu: đạt",PASS,"Gửi trực tiếp action cũ cùng CSRF hợp lệ vẫn bị từ chối."
+LEGACY-2,"Tham số secure trên URL không sinh kết quả kiểm thử","Kết quả kiểm thử","HTTP 200 chỉ hiển thị hướng dẫn; không ghi kết quả mô phỏng","HTTP 200; đối chiếu dữ liệu: đạt",PASS,
+LOGIN-1,"Giới hạn năm lần đăng nhập sai theo tài khoản","Xác thực","Năm lần sai HTTP 422; lần thứ sáu HTTP 429","HTTP 429; đối chiếu dữ liệu: đạt",PASS,"Năm phản hồi đầu: 422, 422, 422, 422, 422; giữ cùng một tài khoản và IP."
+LOGIN-2,"Tài khoản hợp lệ khác vẫn đăng nhập được trên localhost","Xác thực","HTTP 303 khi chưa chạm ngưỡng giới hạn IP","HTTP 303; đối chiếu dữ liệu: đạt",PASS,"Cùng IP 127.0.0.1; tài khoản khác có thông tin đăng nhập hợp lệ."
+INTEGRITY-1,"Các phép thử không làm hỏng khóa ngoại","Tính toàn vẹn","PRAGMA foreign_key_check trả về 0 lỗi","Lỗi khóa ngoại: 0",PASS,

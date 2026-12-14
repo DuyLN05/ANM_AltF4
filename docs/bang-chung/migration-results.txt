@@ -1,0 +1,22 @@
+[PASS] Legacy database upgrades to version 1
+[PASS] Existing IDs, passwords, roles, lock status and timestamps are preserved
+[PASS] Legacy personal_shares rows preserved
+[PASS] Legacy reports rows preserved
+[PASS] Legacy audit_logs rows preserved
+[PASS] Legacy security_tests rows preserved
+[PASS] Legacy login_attempts rows preserved
+[PASS] Record ownership, data and timestamps preserved; assignment initially empty
+[PASS] Old accounts receive auth_version 1
+[PASS] Foreign keys valid and enforcement restored
+[PASS] Custom user index and trigger retained
+[PASS] Staff role accepted and prior AUTOINCREMENT high-water mark retained
+[PASS] Staff assignment stored with valid user reference
+[PASS] Exactly one backup produced before the structural migration
+[PASS] Backup contains original schema version and original credentials
+[PASS] Repeat initialization is idempotent and creates no extra backup
+[PASS] Invalid legacy foreign key causes rollback, not a partial upgrade
+[PASS] Failed upgrade keeps original schema and problematic record available for diagnosis
+[PASS] Failed upgrade keeps backup and restores FK enforcement
+[PASS] Unknown user columns stop migration rather than silently discarding data
+
+Migration: 20 PASS, 0 FAIL.
