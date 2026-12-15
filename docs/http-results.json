@@ -1,0 +1,408 @@
+{
+    "mode": "HTTP · PHP cục bộ · CSDL thử độc lập",
+    "time": "2026-12-13T15:00:15+07:00",
+    "php": "8.3.36",
+    "mysql": "10.11.16-MariaDB",
+    "cases": [
+        {
+            "group": "KB1",
+            "label": "An tạo phiếu, máy chủ xác định chủ sở hữu",
+            "expected": 200,
+            "actual": 200,
+            "proof": "Chủ phiếu là An",
+            "pass": true
+        },
+        {
+            "group": "KB1",
+            "label": "An đọc phiếu của mình",
+            "expected": 200,
+            "actual": 200,
+            "proof": "Đúng nội dung",
+            "pass": true
+        },
+        {
+            "group": "KB1",
+            "label": "Bình đọc phiếu của An",
+            "expected": 403,
+            "actual": 403,
+            "proof": "Chỉ trả lỗi · Phiếu giữ nguyên",
+            "pass": true
+        },
+        {
+            "group": "KB1",
+            "label": "Danh sách của Bình không chứa phiếu của An",
+            "expected": 200,
+            "actual": 200,
+            "proof": "Đã lọc danh sách",
+            "pass": true
+        },
+        {
+            "group": "KB1",
+            "label": "Bình sửa phiếu của An",
+            "expected": 403,
+            "actual": 403,
+            "proof": "Chỉ trả lỗi · Phiếu giữ nguyên",
+            "pass": true
+        },
+        {
+            "group": "KB1",
+            "label": "Bình xóa phiếu của An",
+            "expected": 403,
+            "actual": 403,
+            "proof": "Chỉ trả lỗi · Phiếu giữ nguyên",
+            "pass": true
+        },
+        {
+            "group": "KB1",
+            "label": "An sửa phiếu đang chờ",
+            "expected": 200,
+            "actual": 200,
+            "proof": "Đã lưu thay đổi",
+            "pass": true
+        },
+        {
+            "group": "KB1",
+            "label": "An xóa phiếu đang chờ",
+            "expected": 200,
+            "actual": 200,
+            "proof": "Không còn phiếu",
+            "pass": true
+        },
+        {
+            "group": "KB2",
+            "label": "An gửi phiếu mới",
+            "expected": 200,
+            "actual": 200,
+            "proof": "Có mã phiếu",
+            "pass": true
+        },
+        {
+            "group": "KB2",
+            "label": "Duy đọc khi chưa được giao",
+            "expected": 403,
+            "actual": 403,
+            "proof": "Chỉ trả lỗi · Phiếu giữ nguyên",
+            "pass": true
+        },
+        {
+            "group": "KB2",
+            "label": "Toàn giao phiếu cho Duy",
+            "expected": 200,
+            "actual": 200,
+            "proof": "Đã gán đúng nhân viên",
+            "pass": true
+        },
+        {
+            "group": "KB2",
+            "label": "Duy đọc phiếu được giao",
+            "expected": 200,
+            "actual": 200,
+            "proof": "Đúng phiếu",
+            "pass": true
+        },
+        {
+            "group": "KB2",
+            "label": "An sửa khi đã có người xử lý",
+            "expected": 403,
+            "actual": 403,
+            "proof": "Chỉ trả lỗi · Phiếu giữ nguyên",
+            "pass": true
+        },
+        {
+            "group": "KB2",
+            "label": "Duy xóa phiếu được giao",
+            "expected": 403,
+            "actual": 403,
+            "proof": "Chỉ trả lỗi · Phiếu giữ nguyên",
+            "pass": true
+        },
+        {
+            "group": "KB2",
+            "label": "Toàn thu hồi phiếu",
+            "expected": 200,
+            "actual": 200,
+            "proof": "Đã bỏ phân công",
+            "pass": true
+        },
+        {
+            "group": "KB2",
+            "label": "Duy mở lại sau thu hồi",
+            "expected": 403,
+            "actual": 403,
+            "proof": "Chỉ trả lỗi · Phiếu giữ nguyên",
+            "pass": true
+        },
+        {
+            "group": "KB2",
+            "label": "Duy gửi trả lời sau thu hồi",
+            "expected": 403,
+            "actual": 403,
+            "proof": "Chỉ trả lỗi · Phiếu giữ nguyên",
+            "pass": true
+        },
+        {
+            "group": "KB3",
+            "label": "An xem nhật ký hệ thống",
+            "expected": 403,
+            "actual": 403,
+            "proof": "Chỉ trả lỗi",
+            "pass": true
+        },
+        {
+            "group": "KB3",
+            "label": "Duy xem nhật ký hệ thống",
+            "expected": 403,
+            "actual": 403,
+            "proof": "Chỉ trả lỗi",
+            "pass": true
+        },
+        {
+            "group": "KB3",
+            "label": "Toàn xem nhật ký hệ thống",
+            "expected": 200,
+            "actual": 200,
+            "proof": "Có sự kiện từ chối",
+            "pass": true
+        },
+        {
+            "group": "KB3",
+            "label": "An tự giao phiếu",
+            "expected": 403,
+            "actual": 403,
+            "proof": "Chỉ trả lỗi · Phiếu giữ nguyên",
+            "pass": true
+        },
+        {
+            "group": "KB3",
+            "label": "Duy tự nhận phiếu",
+            "expected": 403,
+            "actual": 403,
+            "proof": "Chỉ trả lỗi · Phiếu giữ nguyên",
+            "pass": true
+        },
+        {
+            "group": "KB3",
+            "label": "Toàn phân công lại cho Duy",
+            "expected": 200,
+            "actual": 200,
+            "proof": "Đã lưu phân công",
+            "pass": true
+        },
+        {
+            "group": "KB4",
+            "label": "An tự trả lời với tư cách nhân viên",
+            "expected": 403,
+            "actual": 403,
+            "proof": "Chỉ trả lỗi · Phiếu giữ nguyên",
+            "pass": true
+        },
+        {
+            "group": "KB4",
+            "label": "Duy trả lời lần đầu",
+            "expected": 200,
+            "actual": 200,
+            "proof": "Đã lưu phản hồi",
+            "pass": true
+        },
+        {
+            "group": "KB4",
+            "label": "Duy ghi đè câu trả lời",
+            "expected": 403,
+            "actual": 403,
+            "proof": "Chỉ trả lỗi · Phiếu giữ nguyên",
+            "pass": true
+        },
+        {
+            "group": "KB4",
+            "label": "An xóa phiếu đã trả lời",
+            "expected": 403,
+            "actual": 403,
+            "proof": "Chỉ trả lỗi · Phiếu giữ nguyên",
+            "pass": true
+        },
+        {
+            "group": "KB4",
+            "label": "Toàn thu hồi phiếu đã trả lời",
+            "expected": 403,
+            "actual": 403,
+            "proof": "Chỉ trả lỗi · Phiếu giữ nguyên",
+            "pass": true
+        },
+        {
+            "group": "KB4",
+            "label": "An xem phản hồi đã lưu",
+            "expected": 200,
+            "actual": 200,
+            "proof": "Đúng phản hồi ban đầu",
+            "pass": true
+        },
+        {
+            "group": "KB5",
+            "label": "Khách chưa đăng nhập mở phiếu",
+            "expected": 401,
+            "actual": 401,
+            "pass": true,
+            "proof": "Chỉ trả lỗi"
+        },
+        {
+            "group": "KB5",
+            "label": "An mở mã phiếu có số 0 phía trước",
+            "expected": 200,
+            "actual": 200,
+            "pass": true,
+            "proof": "HTML có nội dung được phép"
+        },
+        {
+            "group": "KB5",
+            "label": "Bình mở cùng mã qua biểu mẫu HTML",
+            "expected": 403,
+            "actual": 403,
+            "pass": true,
+            "proof": "Không trả tiêu đề hay nội dung"
+        },
+        {
+            "group": "KB5",
+            "label": "Gửi biểu mẫu thiếu mã CSRF",
+            "expected": 403,
+            "actual": 403,
+            "pass": true,
+            "proof": "Phiếu giữ nguyên"
+        },
+        {
+            "group": "KB5",
+            "label": "Nhân viên mở trang kiểm thử",
+            "expected": 403,
+            "actual": 403,
+            "pass": true,
+            "proof": "Không cấp báo cáo"
+        },
+        {
+            "group": "KB5",
+            "label": "Người dùng yêu cầu chạy kiểm thử",
+            "expected": 403,
+            "actual": 403,
+            "pass": true,
+            "proof": "Không có kết quả"
+        },
+        {
+            "group": "KB5",
+            "label": "Người dùng tải minh chứng",
+            "expected": 403,
+            "actual": 403,
+            "pass": true,
+            "proof": "Không cấp tệp"
+        },
+        {
+            "group": "KB5",
+            "label": "Quản trị viên chọn người ngoài nhóm nhân viên",
+            "expected": 422,
+            "actual": 422,
+            "pass": true,
+            "proof": "Phiếu giữ nguyên"
+        },
+        {
+            "group": "KB5",
+            "label": "An quay lại phiếu vừa được phân công",
+            "expected": 200,
+            "actual": 200,
+            "pass": true,
+            "proof": "Đã chuyển sang chế độ chỉ xem"
+        },
+        {
+            "group": "KB5",
+            "label": "An lưu từ biểu mẫu mở trước khi giao phiếu",
+            "expected": 403,
+            "actual": 403,
+            "pass": true,
+            "proof": "Có bản nháp, phiếu giữ nguyên, nhật ký ghi 403"
+        },
+        {
+            "group": "KB5",
+            "label": "An xác nhận xóa sau khi phân công",
+            "expected": 403,
+            "actual": 403,
+            "pass": true,
+            "proof": "Giữ phiếu và giải thích lý do"
+        },
+        {
+            "group": "KB5",
+            "label": "Bình sửa phiếu đã phân công của An",
+            "expected": 403,
+            "actual": 403,
+            "pass": true,
+            "proof": "Không lộ nội dung, trạng thái hoặc bản nháp"
+        },
+        {
+            "group": "KB5",
+            "label": "Duy quay lại phiếu sau khi Toàn thu hồi phân công",
+            "expected": 403,
+            "actual": 403,
+            "pass": true,
+            "proof": "Chỉ thấy thông báo và danh sách được phép xem"
+        },
+        {
+            "group": "KB5",
+            "label": "Duy gửi trả lời từ biểu mẫu đã bị thu hồi quyền",
+            "expected": 403,
+            "actual": 403,
+            "pass": true,
+            "proof": "Không lưu câu trả lời, không trả lại nội dung phiếu"
+        },
+        {
+            "group": "KB5",
+            "label": "Toàn quay lại phiếu sau khi Duy trả lời",
+            "expected": 200,
+            "actual": 200,
+            "pass": true,
+            "proof": "Hiển thị phản hồi và ẩn biểu mẫu phân công"
+        },
+        {
+            "group": "KB5",
+            "label": "Toàn thu hồi phân công sau khi Duy trả lời",
+            "expected": 403,
+            "actual": 403,
+            "pass": true,
+            "proof": "Giữ nguyên phiếu và phản hồi, giải thích tại chỗ, nhật ký ghi 403"
+        },
+        {
+            "group": "KB5",
+            "label": "An lưu từ biểu mẫu cũ sau khi Duy trả lời",
+            "expected": 403,
+            "actual": 403,
+            "pass": true,
+            "proof": "Hiện phản hồi và giữ nguyên phiếu"
+        },
+        {
+            "group": "KB5",
+            "label": "Quản trị viên chạy bộ kiểm thử trong giao dịch",
+            "expected": 200,
+            "actual": 200,
+            "pass": true,
+            "proof": "29 phép kiểm tra đạt, dữ liệu được hoàn tác"
+        },
+        {
+            "group": "KB5",
+            "label": "Quản trị viên tải CSV của phiên hiện tại",
+            "expected": 200,
+            "actual": 200,
+            "pass": true,
+            "proof": "Có 29 dòng và tiêu đề"
+        },
+        {
+            "group": "KB5",
+            "label": "An đăng xuất",
+            "expected": 200,
+            "actual": 200,
+            "pass": true,
+            "proof": "Đã kết thúc phiên"
+        },
+        {
+            "group": "KB5",
+            "label": "An mở lại phiếu sau đăng xuất",
+            "expected": 401,
+            "actual": 401,
+            "pass": true,
+            "proof": "Không trả dữ liệu"
+        }
+    ]
+}
