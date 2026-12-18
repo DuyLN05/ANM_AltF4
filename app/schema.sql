@@ -11,6 +11,8 @@ CREATE TABLE IF NOT EXISTS tickets (
     owner_id INT UNSIGNED NOT NULL,
     agent_id INT UNSIGNED NULL,
     subject VARCHAR(120) NOT NULL,
+    location VARCHAR(120) NULL,
+    tasks JSON NULL,
     body TEXT NOT NULL,
     answer TEXT NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 if (PHP_SAPI !== 'cli') exit;
 require_once __DIR__.'/../app/database.php';
+require_once __DIR__.'/../app/tickets.php';
 
 function installerConfig(): array
 {
@@ -15,6 +16,12 @@ function installerConfig(): array
 function createSchema(PDO $db): void
 {
     $db->exec(file_get_contents(__DIR__.'/../app/schema.sql'));
+    // CREATE TABLE IF NOT EXISTS leaves earlier installations unchanged.
+    $columns = $db->query('SHOW COLUMNS FROM tickets')->fetchAll(PDO::FETCH_COLUMN);
+    $changes = [];
+    if (!in_array('location',$columns,true)) $changes[] = 'ADD COLUMN location VARCHAR(120) NULL AFTER subject';
+    if (!in_array('tasks',$columns,true)) $changes[] = 'ADD COLUMN tasks JSON NULL AFTER location';
+    if ($changes) $db->exec('ALTER TABLE tickets '.implode(', ',$changes));
 }
 
 function seed(PDO $db): array
@@ -37,17 +44,18 @@ function seed(PDO $db): array
     }
 
     $rows = [
-        ['an',true,'Cài đặt máy in tầng 3','Máy tính của tôi chưa kết nối được với máy in ở phòng họp.','Đã cài trình điều khiển và xác nhận bản in thử thành công.'],
-        ['binh',true,'Cập nhật thông tin liên hệ','Tôi muốn cập nhật số điện thoại trong danh bạ nội bộ.','Đã gửi biểu mẫu cập nhật qua hộp thư nội bộ.'],
-        ['an',true,'Hỗ trợ kết nối Wi-Fi','Laptop không tự kết nối lại Wi-Fi khi chuyển phòng họp.',null],
-        ['binh',true,'Đồng bộ lịch làm việc','Các cuộc họp tuần này chưa hiển thị trên điện thoại của tôi.',null],
-        ['binh',false,'Cấp lại thẻ thư viện','Thẻ của tôi bị mờ mã vạch. Tôi cần mang giấy tờ gì để đổi thẻ?',null],
-        ['an',false,'Đăng ký phòng họp trực tuyến','Tôi cần sử dụng phòng họp trực tuyến cho buổi thảo luận nhóm vào thứ sáu.',null],
+        ['an',true,'Thư viện',['printer'],'Máy in báo lỗi khi in tài liệu ôn tập.','Đã cài lại trình điều khiển và in thử thành công.'],
+        ['binh',true,'Phòng A203',['light'],'Hai đèn phía cuối lớp không sáng.','Đã thay hai bóng đèn.'],
+        ['an',true,'Phòng Tin học 1',['network','software'],'Máy số 5 và 6 mất mạng, phần mềm học tập không mở được.',null],
+        ['binh',true,'Phòng B102',['furniture','door'],'Cửa sổ cạnh bàn giáo viên bị kẹt, một ghế bị gãy chân.',null],
+        ['binh',false,'Phòng A105',['fan'],'',null],
+        ['an',false,'Phòng đa năng',['projector','audio'],'Máy chiếu và loa không hoạt động từ tiết đầu tiên.',null],
     ];
-    foreach ($rows as $i => [$owner,$assigned,$subject,$body,$answer]) {
+    foreach ($rows as $i => [$owner,$assigned,$location,$tasks,$body,$answer]) {
+        $report = incidentInput(compact('location','tasks','body'));
         $time = date('Y-m-d H:i:s',time()-(6-$i)*3600);
-        query($db, 'INSERT INTO tickets(owner_id,agent_id,subject,body,answer,created_at,updated_at) VALUES (?,?,?,?,?,?,?)',
-            [$ids[$owner],$assigned ? $ids['staff'] : null,$subject,$body,$answer,$time,$time]);
+        query($db, 'INSERT INTO tickets(owner_id,agent_id,subject,location,tasks,body,answer,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?)',
+            [$ids[$owner],$assigned ? $ids['staff'] : null,$report['subject'],$location,json_encode($tasks,JSON_THROW_ON_ERROR),$body,$answer,$time,$time]);
     }
     $db->commit();
     return $accounts;

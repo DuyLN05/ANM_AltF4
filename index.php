@@ -81,6 +81,8 @@ try {
     $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
     $notice=$_SESSION['notice']??'';
     unset($_SESSION['notice']);
+    $queueError=$_SESSION['queue_error']??'';
+    unset($_SESSION['queue_error']);
     if (isset($_SESSION['uid'])) {
         $me = query($db,'SELECT id,display_name,role,email FROM accounts WHERE id=?',[$_SESSION['uid']])->fetch() ?: null;
     }
@@ -150,6 +152,15 @@ try {
                 [$status,$data] = dispatch($db,$me,$op,$post ? $_POST : $_GET);
                 $db->commit();
                 if ($api) sendJson($status,$data);
+                if ($post && $op==='assign' && $me['role']==='admin' && isset($_POST['from_queue'])
+                    && in_array($status,[200,409],true)) {
+                    $archive = $_POST['from_queue']==='legacy' ? 1 : 0;
+                    if ($status===409) {
+                        $_SESSION['queue_error']=$data['error'];
+                        go('?page=home&archive='.$archive);
+                    }
+                    go('?page=home&archive='.$archive,'Đã phân công phiếu '.refCode($data['id']).'.');
+                }
                 if ($status!==200) {
                     $recovery=$status===403 && $method!=='HEAD'
                         ? staleTicketPage($db,$me,$op,$post ? $_POST : $_GET) : null;
@@ -158,7 +169,7 @@ try {
                     [$page,$data,$blockedAction]=$recovery;
                 } elseif ($post) {
                     $message=match($op) {
-                        'create'=>'Đã gửi phiếu hỗ trợ.', 'edit'=>'Đã cập nhật phiếu.', 'delete'=>'Đã xóa phiếu.',
+                        'create'=>'Đã gửi phản ánh sự cố.', 'edit'=>'Đã cập nhật phản ánh.', 'delete'=>'Đã xóa phiếu.',
                         'assign'=>$_POST['agent_id']==='0' ? 'Đã thu hồi phân công. Phiếu trở về trạng thái chờ tiếp nhận.' : 'Đã phân công xử lý.',
                         'resolve'=>'Đã gửi trả lời cho chủ phiếu.',
                     };
@@ -172,7 +183,8 @@ try {
                     unset($_SESSION['staffViews'][$id]);
                     $_SESSION['staffViews'][$id]=true;
                     $_SESSION['staffViews']=array_slice($_SESSION['staffViews'],-32,null,true);
-                } elseif ($op==='view' && $me['role']==='admin') {
+                } elseif ($me['role']==='admin' && in_array($op,['view','list'],true)) {
+                    if ($page==='home') $error=$queueError;
                     $agents=$db->query("SELECT id,display_name FROM accounts WHERE role='staff' ORDER BY display_name")->fetchAll();
                 }
             }

@@ -23,7 +23,7 @@ strong,b {font-weight:650}
 svg {vertical-align:middle; flex:none}
 button,input,textarea,select {font:inherit; color:inherit}
 button {padding:0; cursor:pointer; background:none; border:0}
-input,textarea,select {
+input:not([type="checkbox"]),textarea,select {
     width:100%; min-width:0; display:block; border:1px solid #304462; border-radius:10px;
     padding:11px 14px; color:var(--text); background:#0a1427; font-size:14.5px; font-weight:400;
     transition:border-color .2s, box-shadow .2s;
@@ -34,7 +34,7 @@ input::placeholder,textarea::placeholder {color:#8195b4; opacity:1}
 input:focus,textarea:focus,select:focus {outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px #44ddff16}
 :focus-visible {outline:2px solid var(--cyan); outline-offset:3px}
 label {display:block; font-size:14px; font-weight:600; color:#e4eefa}
-label :is(input,textarea,select) {margin-top:8px}
+label :is(input:not([type="checkbox"]),textarea,select) {margin-top:8px}
 .plain,.link,.btn,.buttons,.row,.identity,.brand,.online,.header-tools,.features,.features span {display:flex; align-items:center;gap:9px}
 .row {justify-content:space-between;gap:16px; flex-wrap:wrap}
 .buttons {flex-wrap:wrap;gap:12px}
@@ -124,7 +124,7 @@ dialog h2+p {margin-top:14px}
 }
 .illustration h2 {font-size:clamp(31px,2.8vw,43px);letter-spacing:-.04em;line-height:1.25;font-weight:720}
 .illustration h2 span {color:var(--cyan)}
-.features {justify-content:center; gap:21px; color:#b8cce5; font-size:14px; margin-top:27px}
+.features {justify-content:center; flex-wrap:wrap; gap:15px; color:#b8cce5; font-size:14px; margin-top:27px}
 .features svg {color:var(--cyan)}
 .features span+span:before {content:"";height:14px;border-left:1px solid #365072;margin-right:12px}
 .login {

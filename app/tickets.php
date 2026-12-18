@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/policy.php';
+require_once __DIR__.'/incidents.php';
 
 function natural(mixed $raw): int
 {
@@ -28,13 +29,14 @@ function field(array $input, string $key, int $max): string
 function ticketList(PDO $db, array $actor): array
 {
     [$filter,$values] = ticketFilter($actor,'list');
-    $sql = "SELECT t.id,t.subject,t.owner_id,t.agent_id,t.answer IS NOT NULL AS answered,
-            t.updated_at, o.display_name AS owner, a.display_name AS agent
+    $sql = "SELECT t.id,t.subject,t.location,t.tasks,t.owner_id,t.agent_id,t.answer IS NOT NULL AS answered,
+            t.created_at,t.updated_at, o.display_name AS owner, a.display_name AS agent
             FROM tickets t JOIN accounts o ON t.owner_id=o.id
             LEFT JOIN accounts a ON t.agent_id=a.id
             WHERE $filter ORDER BY t.updated_at DESC,t.id DESC";
     $rows = query($db,$sql,$values)->fetchAll();
     foreach ($rows as &$row) {
+        if ($row['tasks']!==null) $row['tasks'] = json_decode($row['tasks'],true,512,JSON_THROW_ON_ERROR);
         $row['state'] = $row['answered'] ? 'done' : ($row['agent_id'] === null ? 'new' : 'active');
         unset($row['answered']);
     }
@@ -52,12 +54,15 @@ function recordEvent(PDO $db, array $actor, string $op, array $input, int $code)
 function findTicket(PDO $db, array $actor, string $op, int $id): ?array
 {
     [$filter,$args] = ticketFilter($actor,$op);
-    $sql = "SELECT t.id,t.owner_id,t.subject,t.body,t.answer,t.agent_id,t.created_at,t.updated_at,
+    $sql = "SELECT t.id,t.owner_id,t.subject,t.location,t.tasks,t.body,t.answer,t.agent_id,t.created_at,t.updated_at,
             o.display_name AS owner,a.display_name AS agent
             FROM tickets t JOIN accounts o ON o.id=t.owner_id
             LEFT JOIN accounts a ON a.id=t.agent_id WHERE t.id=? AND $filter";
     if ($op !== 'view') $sql .= ' FOR UPDATE';
-    return query($db,$sql,[$id,...$args])->fetch() ?: null;
+    $ticket = query($db,$sql,[$id,...$args])->fetch();
+    if (!$ticket) return null;
+    if ($ticket['tasks']!==null) $ticket['tasks'] = json_decode($ticket['tasks'],true,512,JSON_THROW_ON_ERROR);
+    return $ticket;
 }
 
 function ticketOperation(PDO $db, array $actor, string $op, array $input): array
@@ -69,8 +74,9 @@ function ticketOperation(PDO $db, array $actor, string $op, array $input): array
             JOIN accounts a ON e.actor_id=a.id ORDER BY e.id DESC LIMIT 200')->fetchAll()];
     }
     if ($op === 'create') {
-        query($db,'INSERT INTO tickets(owner_id,subject,body) VALUES(?,?,?)',
-            [$actor['id'],field($input,'subject',120),field($input,'body',4000)]);
+        $report = incidentInput($input);
+        query($db,'INSERT INTO tickets(owner_id,subject,location,tasks,body) VALUES(?,?,?,?,?)',
+            [$actor['id'],$report['subject'],$report['location'],json_encode($report['tasks'],JSON_THROW_ON_ERROR),$report['body']]);
         return ['id'=>(int)$db->lastInsertId()];
     }
 
@@ -82,14 +88,20 @@ function ticketOperation(PDO $db, array $actor, string $op, array $input): array
         case 'view':
             return ['ticket'=>$ticket];
         case 'edit':
-            query($db,'UPDATE tickets SET subject=?,body=? WHERE id=?',
-                [field($input,'subject',120),field($input,'body',4000),$id]);
+            $report = incidentInput($input);
+            query($db,'UPDATE tickets SET subject=?,location=?,tasks=?,body=? WHERE id=?',
+                [$report['subject'],$report['location'],json_encode($report['tasks'],JSON_THROW_ON_ERROR),$report['body'],$id]);
             break;
         case 'delete':
             query($db,'DELETE FROM tickets WHERE id=?',[$id]);
             break;
         case 'assign':
             $raw = $input['agent_id'] ?? null;
+            // A second administrator may have assigned this ticket since the queue was loaded.
+            if (isset($input['from_queue'])) {
+                if ($ticket['agent_id']!==null) throw new HttpFault('Phiếu đã có người phụ trách. Danh sách đã được cập nhật.',409);
+                if (!natural($raw)) throw new HttpFault('Hãy chọn một nhân viên hợp lệ.',422);
+            }
             if ($raw === '0' || $raw === 0) {
                 $agentId = null;
             } else {

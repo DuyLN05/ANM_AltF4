@@ -73,6 +73,89 @@ tr:has(td a):hover {background:#192a43}
 .ticket-access .access-action:hover {border-color:var(--accent)}
 #draft textarea {margin-bottom:18px}
 .copy-result:not(:empty) {font-size:14px;margin-top:12px;color:var(--cyan)}
+.archive-link {justify-self:end;color:#adc3df}
+.subject small {font-weight:400}
+.subject small svg {margin-top:-2px;color:var(--cyan)}
+.admin-filters {flex-wrap:wrap}
+.admin-filters .input-wrap {min-width:220px;max-width:none}
+.admin-filters select {min-width:155px;max-width:240px}
+.task-group h3 {color:var(--tint)}
+.it {--tint:#64dafa}
+.equipment {--tint:#c2a5ff}
+.electricity {--tint:#ffbf6f}
+.facilities {--tint:#54dfb5}
+.incident-place {display:flex;align-items:center;gap:9px}
+.incident-place svg {color:var(--cyan)}
+.incident-items {display:grid;gap:12px}
+.task-group {padding:12px 15px;border:1px solid #2b405d;border-radius:12px;background:#0c172c}
+.task-group h3 {display:flex;gap:9px;align-items:center;font-size:14.5px}
+.task-group ul {padding:0 0 0 23px;margin:8px 0 0;color:#d4e3f6}
+.task-group li+li {margin-top:5px}
+.task-group li::marker {color:var(--tint)}
+/* Incident editor. Only the fields scroll, leaving both actions in view. */
+html:has(#editor[open]) {overflow:hidden}
+#editor {padding:0;width:min(720px,calc(100% - 28px));max-width:none;max-height:none;overflow:hidden}
+.incident-form {--inset:26px;display:flex;flex-direction:column;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}
+.editor-top,.editor-bottom,.note-label {display:flex;align-items:center;gap:12px}
+.editor-top,.editor-bottom {padding:16px var(--inset);flex:none}
+.editor-top {border-bottom:1px solid var(--line)}
+.editor-top .tile {--tint:var(--cyan)}
+.editor-top .plain {width:36px;height:36px;flex:none;justify-content:center;margin-left:auto;border-radius:9px}
+.editor-top .plain:hover {background:var(--surface)}
+.editor-bottom {border-top:1px solid var(--line);background:#111f36;justify-content:space-between}
+.editor-bottom .primary:disabled {opacity:.7;cursor:wait}
+.editor-fields {min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#425977 transparent;padding:21px var(--inset);gap:20px;scroll-padding-block:18px}
+.editor-fields .input-wrap,.editor-fields textarea {margin-top:8px}
+.editor-fields .input-wrap:focus-within {color:var(--cyan)}
+.editor-fields textarea {min-height:70px;max-height:30vh}
+.note-label {justify-content:space-between}
+.note-label [data-note-count] {font-variant-numeric:tabular-nums;font-size:12px}
+.required-mark,.editor-fields .field-error {color:#ff99a9}
+.editor-fields .field-error {font-size:13px;margin:6px 0 0}
+.editor-fields input[aria-invalid="true"] {border-color:var(--bad)}
+.incident-form .muted {font-weight:400;font-size:13px}
+.editor-fields fieldset {padding:0;margin:0;min-width:0;border:0}
+.editor-fields legend {font-weight:600;font-size:14px;padding:0;margin-bottom:10px}
+.task-tabs,.task-options {display:grid;gap:9px}
+.task-tabs {grid-template-columns:repeat(4,minmax(0,1fr))}
+.task-tabs button {
+    position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;
+    border:1px solid #2c405e;border-radius:11px;background:#14233b;color:#c6d5ec;
+    padding:12px 4px;font-size:14px;font-weight:600;line-height:1.3;
+}
+.task-tabs svg {color:var(--tint)}
+.task-tabs button:hover,.task-option:hover {border-color:var(--tint)}
+.task-tabs [aria-selected="true"] {background:color-mix(in srgb,var(--tint) 12%,#0c192e);border-color:var(--tint);color:var(--tint)}
+.tab-count {position:absolute;top:6px;right:7px;padding:1px 5px;border-radius:6px;background:var(--tint);color:#09172a;font-size:11px;font-weight:700}
+.task-options {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+.task-option {
+    display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 13px;
+    border-radius:10px;border:1px solid #2b405f;background:#0b172b;color:#d5e3f7;
+    font-size:14px;line-height:1.4;font-weight:450;cursor:pointer;
+}
+.task-option:has(:checked) {color:#fff;background:color-mix(in srgb,var(--tint) 9%,#0b172b);border-color:color-mix(in srgb,var(--tint) 55%,#0b172b)}
+.task-option input {appearance:none;flex:none;display:grid;place-content:center;width:18px;height:18px;margin:0;border:1.5px solid #7089a9;border-radius:5px;background:#101d32;cursor:pointer;box-shadow:none}
+.task-option input:checked {border-color:var(--tint);background:var(--tint)}
+.task-option input:checked:before {content:"";width:8px;height:4px;border:solid #061a2c;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.task-option:has(:focus-visible) {outline:2px solid var(--tint);outline-offset:2px}
+.selection-review,#tasks-hint,#tasks-error {position:relative;margin-top:7px;min-height:30px}
+#tasks-hint,#tasks-error {display:flex;align-items:center}
+fieldset:has(.selection-review:not([hidden]),#tasks-error:not([hidden])) #tasks-hint {display:none}
+.selection-review summary,.selection-items button {display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--cyan);font-size:13px;font-weight:600}
+.selection-review summary {width:fit-content;list-style:none;min-height:30px}
+.selection-review summary::-webkit-details-marker {display:none}
+.selection-review details[open] summary svg {transform:rotate(90deg)}
+.selection-review .plain {position:absolute;right:0;top:0;min-height:30px;font-size:13px;font-weight:400}
+.selection-review .plain:hover {color:var(--bad)}
+.selection-items {display:flex;flex-wrap:wrap;gap:7px;padding-top:6px}
+.selection-items button {padding:6px 10px;border-radius:8px;color:#c8dbf2;background:#1b2d48;font-weight:450;text-align:left}
+.selection-items button:hover {background:#253b58;color:white}
+.selection-items button svg {width:15px;height:15px;margin-left:3px}
+@media(forced-colors:active) {
+    .task-option input {appearance:auto}
+    .task-option input:checked:before {display:none}
+    .task-tabs [aria-selected="true"] {outline:2px solid Highlight}
+}
 .body-text {font-size:16px;white-space:pre-wrap; overflow-wrap:anywhere;color:#c2d4ec; line-height:1.8}
 .response {padding:20px;background:#0f2a33;border-radius:13px;scroll-margin-top:90px}
 .response:target {outline:2px solid var(--good);outline-offset:3px}
@@ -116,6 +199,10 @@ dd+dt {margin-top:12px}
     .mobile {display:flex}
 }
 @media(max-width:790px) {
+    .filters {flex-wrap:wrap}
+    .filters .input-wrap:has(~ [data-group]) {flex:1 0 100%;max-width:none}
+    .filters select {flex:1;min-width:0}
+    .admin-filters select {max-width:none}
     .ticket-access {grid-template-columns:auto minmax(0,1fr);padding:16px;gap:12px;align-items:start}
     .access-icon {width:34px;height:34px;border-radius:10px}
     .access-text h2 {font-size:16px}
@@ -129,7 +216,44 @@ dd+dt {margin-top:12px}
     .content {padding-top:19px;gap:16px}
     .scenario summary {gap:10px;padding:16px}
 }
+@media(max-width:660px) {
+    #editor {width:calc(100% - 16px);border-radius:14px}
+    .incident-form {--inset:16px;max-height:calc(100dvh - 20px)}
+    .editor-top {gap:8px}
+    .editor-top .tile {width:30px;height:30px}
+    .editor-top h2 {font-size:18px}
+    .editor-bottom .buttons {gap:7px}
+    .task-tabs {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    .task-tabs button {flex-direction:row;justify-content:flex-start;padding:10px;min-height:44px;font-size:13px}
+    .task-tabs svg {width:17px}
+    .tab-count {position:static;margin-left:auto;padding-inline:4px}
+    .task-options {grid-template-columns:1fr;margin-top:10px;gap:7px}
+    .task-option {min-height:44px;padding:9px 11px}
+}
+@media(max-width:660px),(max-height:740px) {
+    .editor-top,.editor-bottom {padding-block:10px}
+    .editor-fields {padding-block:15px;gap:14px}
+}
+@media(min-width:661px) and (max-height:640px) {
+    .task-tabs button {padding-block:8px;gap:4px}
+    .task-option {min-height:44px}
+    .editor-fields {gap:10px}
+    .editor-fields textarea {min-height:62px;padding-block:8px}
+}
+@media(max-width:410px) {
+    .editor-top .tile {display:none}
+    .task-tabs button {padding:8px 6px;gap:5px}
+    .incident-form .muted {font-size:12px}
+}
+@media(max-width:355px) {
+    .incident-form {--inset:12px}
+    .task-tabs svg,.editor-bottom>.muted {display:none}
+    .editor-bottom {justify-content:flex-end}
+}
 @media(max-width:570px) {
+    .filters .input-wrap:has(~ [data-group]),.filters select {flex:auto}
+    .editor-bottom .btn {padding-inline:10px}
+    .editor-bottom .btn svg {display:none}
     .top h1 {font-size:19px}
     .top .online,.scenario summary>svg {display:none}
     .banner {padding:20px 17px}

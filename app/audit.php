@@ -2,7 +2,7 @@
 <section class="panel data-panel">
     <div class="filters">
         <div class="input-wrap"><?=icon('search',18)?><input type="search" data-search aria-label="Tìm sự kiện" placeholder="Tìm tài khoản, thao tác, mã phiếu"></div>
-        <select data-state aria-label="Lọc kết quả"><option value="">Tất cả kết quả</option><option value="200">Cho phép</option><option value="403">Từ chối</option><option value="422">Dữ liệu sai</option></select>
+        <select data-state aria-label="Lọc kết quả"><option value="">Tất cả kết quả</option><option value="200">Cho phép</option><option value="403">Từ chối</option><option value="409">Đã phân công</option><option value="422">Dữ liệu sai</option></select>
     </div>
     <div class="scroll">
         <table class="compact audit-list">
@@ -14,7 +14,7 @@
                     <td><?=esc($event['display_name'])?></td><td><?=ROLES[$event['role']]?></td>
                     <td><?=esc(OPERATIONS[$event['operation']]??'Khác')?></td>
                     <td class="code"><?=$event['ticket_id']?refCode($event['ticket_id']):'—'?></td>
-                    <td><span class="badge <?=$code===200?'done':'blocked'?>"><?=$code?> · <?=match($code){200=>'Cho phép',403=>'Từ chối',default=>'Dữ liệu sai'}?></span></td>
+                    <td><span class="badge <?=$code===200?'done':'blocked'?>"><?=$code?> · <?=match($code){200=>'Cho phép',403=>'Từ chối',409=>'Đã phân công',default=>'Dữ liệu sai'}?></span></td>
                 </tr>
                 <?php endforeach; ?>
             </tbody>

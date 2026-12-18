@@ -1,6 +1,6 @@
 {
     "mode": "HTTP · PHP cục bộ · CSDL thử độc lập",
-    "time": "2026-12-13T15:00:15+07:00",
+    "time": "2026-12-15T15:02:37+07:00",
     "php": "8.3.36",
     "mysql": "10.11.16-MariaDB",
     "cases": [
@@ -14,10 +14,10 @@
         },
         {
             "group": "KB1",
-            "label": "An đọc phiếu của mình",
+            "label": "An đọc phiếu nhiều sự cố, không ghi chú",
             "expected": 200,
             "actual": 200,
-            "proof": "Đúng nội dung",
+            "proof": "Đủ hai mục và địa điểm, ghi chú trống",
             "pass": true
         },
         {
@@ -57,7 +57,7 @@
             "label": "An sửa phiếu đang chờ",
             "expected": 200,
             "actual": 200,
-            "proof": "Đã lưu thay đổi",
+            "proof": "Đã lưu địa điểm, sự cố và ghi chú",
             "pass": true
         },
         {
@@ -97,7 +97,7 @@
             "label": "Duy đọc phiếu được giao",
             "expected": 200,
             "actual": 200,
-            "proof": "Đúng phiếu",
+            "proof": "Đúng địa điểm và các mục cần xử lý",
             "pass": true
         },
         {
@@ -235,6 +235,214 @@
             "actual": 200,
             "proof": "Đúng phản hồi ban đầu",
             "pass": true
+        },
+        {
+            "group": "KB5",
+            "label": "Phiếu chỉ có tiêu đề và nội dung",
+            "expected": 422,
+            "actual": 422,
+            "pass": true,
+            "proof": "Không tạo phiếu"
+        },
+        {
+            "group": "KB5",
+            "label": "Thiếu danh sách sự cố",
+            "expected": 422,
+            "actual": 422,
+            "pass": true,
+            "proof": "Không tạo phiếu"
+        },
+        {
+            "group": "KB5",
+            "label": "Địa điểm chỉ có khoảng trắng",
+            "expected": 422,
+            "actual": 422,
+            "pass": true,
+            "proof": "Không tạo phiếu"
+        },
+        {
+            "group": "KB5",
+            "label": "Địa điểm quá dài",
+            "expected": 422,
+            "actual": 422,
+            "pass": true,
+            "proof": "Không tạo phiếu"
+        },
+        {
+            "group": "KB5",
+            "label": "Mã sự cố ngoài danh mục",
+            "expected": 422,
+            "actual": 422,
+            "pass": true,
+            "proof": "Không tạo phiếu"
+        },
+        {
+            "group": "KB5",
+            "label": "Mã sự cố lặp lại",
+            "expected": 422,
+            "actual": 422,
+            "pass": true,
+            "proof": "Không tạo phiếu"
+        },
+        {
+            "group": "KB5",
+            "label": "Danh sách sự cố sai cấu trúc",
+            "expected": 422,
+            "actual": 422,
+            "pass": true,
+            "proof": "Không tạo phiếu"
+        },
+        {
+            "group": "KB5",
+            "label": "Ghi chú sai cấu trúc",
+            "expected": 422,
+            "actual": 422,
+            "pass": true,
+            "proof": "Không tạo phiếu"
+        },
+        {
+            "group": "KB5",
+            "label": "Ghi chú dài hơn 4.000 ký tự",
+            "expected": 422,
+            "actual": 422,
+            "pass": true,
+            "proof": "Không tạo phiếu"
+        },
+        {
+            "group": "KB5",
+            "label": "Sửa phiếu với mục ngoài danh sách",
+            "expected": 422,
+            "actual": 422,
+            "pass": true,
+            "proof": "Phiếu giữ nguyên"
+        },
+        {
+            "group": "KB5",
+            "label": "Biểu mẫu phản ánh sự cố của trường",
+            "expected": 200,
+            "actual": 200,
+            "pass": true,
+            "proof": "Đủ 4 nhóm, 16 mục và trường địa điểm"
+        },
+        {
+            "group": "KB5",
+            "label": "Mở lại phiếu để chỉnh sửa",
+            "expected": 200,
+            "actual": 200,
+            "pass": true,
+            "proof": "Mở đúng nhóm và giữ lựa chọn, địa điểm, ghi chú"
+        },
+        {
+            "group": "KB5",
+            "label": "Gửi nhiều nhóm với ghi chú trống",
+            "expected": 200,
+            "actual": 200,
+            "pass": true,
+            "proof": "Tiêu đề tự động và đủ các mục"
+        },
+        {
+            "group": "KB5",
+            "label": "Quản trị viên đọc phiếu nhiều nhóm",
+            "expected": 200,
+            "actual": 200,
+            "pass": true,
+            "proof": "Đủ ba sự cố, không hiện ghi chú rỗng"
+        },
+        {
+            "group": "KB5",
+            "label": "Mở danh sách theo nhóm Điện",
+            "expected": 200,
+            "actual": 200,
+            "pass": true,
+            "proof": "Đúng nhóm lọc và phiếu liên nhóm"
+        },
+        {
+            "group": "KB5",
+            "label": "Mở tổng quan của quản trị viên",
+            "expected": 200,
+            "actual": 200,
+            "pass": true,
+            "proof": "Có liên kết đến bốn nhóm"
+        },
+        {
+            "group": "KB5",
+            "label": "Bảng điều hành ưu tiên phiếu chờ lâu nhất",
+            "expected": 200,
+            "actual": 200,
+            "pass": true,
+            "proof": "Phiếu gửi trước đứng trước, có biểu đồ và chi tiết phân công"
+        },
+        {
+            "group": "KB5",
+            "label": "Người gửi mở trang chủ",
+            "expected": 200,
+            "actual": 200,
+            "pass": true,
+            "proof": "Không hiển thị dashboard quản trị"
+        },
+        {
+            "group": "KB5",
+            "label": "Nhân viên mở trang chủ",
+            "expected": 200,
+            "actual": 200,
+            "pass": true,
+            "proof": "Không hiển thị dashboard quản trị"
+        },
+        {
+            "group": "KB5",
+            "label": "Ghi chú 4.000 ký tự có xuống dòng",
+            "expected": 200,
+            "actual": 200,
+            "pass": true,
+            "proof": "Lưu đầy đủ và tính mỗi lần xuống dòng là một ký tự"
+        },
+        {
+            "group": "KB5",
+            "label": "Nhân viên gửi biểu mẫu phân công nhanh",
+            "expected": 403,
+            "actual": 403,
+            "pass": true,
+            "proof": "Phiếu vẫn chờ phân công"
+        },
+        {
+            "group": "KB5",
+            "label": "Quản trị viên phân công nhanh",
+            "expected": 303,
+            "actual": 303,
+            "pass": true,
+            "proof": "Đã giao đúng nhân viên"
+        },
+        {
+            "group": "KB5",
+            "label": "Phân công nhanh từ danh sách đã cũ",
+            "expected": 409,
+            "actual": 409,
+            "pass": true,
+            "proof": "Giữ nguyên người phụ trách"
+        },
+        {
+            "group": "KB5",
+            "label": "Lọc nhân viên từ bảng điều hành",
+            "expected": 200,
+            "actual": 200,
+            "pass": true,
+            "proof": "Đã chọn đúng nhân viên và trạng thái"
+        },
+        {
+            "group": "KB5",
+            "label": "Phiếu cũ được tách riêng theo quyền",
+            "expected": 200,
+            "actual": 200,
+            "pass": true,
+            "proof": "Chỉ chủ phiếu thấy trong danh sách cũ của mình"
+        },
+        {
+            "group": "KB5",
+            "label": "Bảng điều hành lọc riêng phiếu cũ",
+            "expected": 200,
+            "actual": 200,
+            "pass": true,
+            "proof": "Không trộn số liệu theo mẫu trường học"
         },
         {
             "group": "KB5",

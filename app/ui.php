@@ -1,13 +1,18 @@
 <?php
 declare(strict_types=1);
 const PAGES = [
-    'home'=>'Tổng quan','tickets'=>'Phiếu hỗ trợ','ticket'=>'Chi tiết phiếu',
+    'home'=>'Tổng quan','tickets'=>'Phản ánh sự cố','ticket'=>'Chi tiết phiếu',
     'matrix'=>'Ma trận quyền','checks'=>'Kiểm thử phân quyền','audit'=>'Nhật ký truy cập','export'=>'Xuất minh chứng',
 ];
 
 function esc(mixed $value): string
 {
     return htmlspecialchars((string)$value,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+}
+
+function assetUrl(string $file): string
+{
+    return 'assets/'.$file.'?v='.hash_file('crc32b',__DIR__.'/../assets/'.$file);
 }
 
 function icon(string $name, int $size=20): string
@@ -26,7 +31,16 @@ function icon(string $name, int $size=20): string
         'user'=>'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4.5 21a7.5 6.5 0 0 1 15 0',
         'users'=>'M14 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM2.5 21a7.5 6.5 0 0 1 15 0M17 4q5 3 0 7m1 4q4 1 4 6',
         'home'=>'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z',
+        'refresh'=>'M20 10A8.5 8.5 0 0 0 5 6L3 9m0-6v6h6m-5 5a8.5 8.5 0 0 0 15 4l2-3m0 6v-6h-6',
+        'archive'=>'M3 4h18v5H3zM5 9v11h14V9m-9 4h4',
+        'assign'=>'M14 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM19 8v6m-3-3h6',
+        'calendar'=>'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 11h18',
         'tickets'=>'M5 2h10l5 5v15H5zM14 2v6h6M9 12h7m-7 4h5',
+        'it'=>'M4 3h16q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V5q0-2 2-2ZM12 16v5m-5 0h10',
+        'equipment'=>'M3 4h18v12H3zM1 4h22M12 16v5m-4 0 4-5 4 5M10 8l4 2-4 2Z',
+        'electricity'=>'m14 2-11 12h8l-1 8 11-13h-8z',
+        'facilities'=>'M3 21h18M5 21V7l7-5 7 5v14M10 21v-6h4v6M9 10h.1M15 10h.1',
+        'pin'=>'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
         'matrix'=>'M3 4h18v16H3zM3 9h18m-18 5h18M9 9v11m6-11v11',
         'checks'=>'M9 3h6v4H9ZM8 5H5v17h14V5h-3M8 14l3 3 5-6',
         'audit'=>'M3 12a9 9 0 1 0 3-6L3 9m0-5v5h5m4-2v6l3 2',
@@ -71,16 +85,76 @@ function badge(string $state): string
 function ticketEditor(?array $ticket=null): void
 {
     $editing = $ticket!==null;
-    $title = $editing ? 'Chỉnh sửa phiếu' : 'Tạo phiếu hỗ trợ';
+    $title = $editing ? 'Chỉnh sửa phản ánh' : 'Báo sự cố trong trường';
+    $selected = $ticket['tasks']??[];
+    $initialGroup = array_key_first(selectedGroups($selected)) ?? array_key_first(INCIDENT_GROUPS);
     ?>
     <dialog id="editor" aria-labelledby="editor-title">
-        <div class="row"><h2 id="editor-title"><?=$title?></h2><button type="button" class="plain" data-close aria-label="Đóng"><?=icon('close')?></button></div>
-        <form action="./" method="post" class="stack">
+        <form action="./" method="post" class="incident-form">
             <?=hiddenFields($editing?'edit':'create',$ticket['id']??0)?>
-            <label>Tiêu đề<input name="subject" required maxlength="120" placeholder="Vấn đề cần hỗ trợ" value="<?=esc($ticket['subject']??'')?>"></label>
-            <label>Nội dung<textarea name="body" rows="6" maxlength="4000" required placeholder="Mô tả yêu cầu của bạn"><?=esc($ticket['body']??'')?></textarea></label>
-            <p class="muted">Bạn có thể sửa hoặc xóa phiếu trước khi quản trị viên phân công.</p>
-            <div class="buttons end"><button type="button" class="btn" data-close>Hủy</button><button class="btn primary"><?=$editing?'Lưu thay đổi':'Gửi phiếu'?> <?=icon('arrow',17)?></button></div>
+            <div class="editor-top">
+                <span class="tile"><?=icon($editing?'edit':'checks',21)?></span>
+                <h2 id="editor-title"><?=$title?></h2>
+                <button type="button" class="plain" data-close aria-label="Đóng" title="Đóng và giữ nội dung trên trang này"><?=icon('close')?></button>
+            </div>
+            <div class="editor-fields stack">
+                <?php if ($editing && !$selected): ?>
+                    <p class="note">Khi lưu, phiếu cũ sẽ chuyển thành phản ánh sự cố với tiêu đề tự động theo các mục bạn chọn.</p>
+                <?php endif; ?>
+                <div>
+                    <label for="incident-location">Phòng hoặc khu vực <span class="required-mark" aria-hidden="true">*</span></label>
+                    <div class="input-wrap">
+                        <?=icon('pin',18)?>
+                        <input id="incident-location" name="location" required maxlength="120" pattern=".*\S.*" autofocus
+                            aria-describedby="location-error" placeholder="Phòng Tin học 2, tầng 3, dãy A" value="<?=esc($ticket['location']??'')?>">
+                    </div>
+                    <p id="location-error" class="field-error" role="alert" hidden>Nhập phòng hoặc khu vực xảy ra sự cố.</p>
+                </div>
+                <fieldset aria-describedby="tasks-hint tasks-error">
+                    <legend>Sự cố cần xử lý <span class="required-mark" aria-hidden="true">*</span></legend>
+                    <div class="task-tabs" role="tablist" aria-label="Nhóm sự cố">
+                        <?php foreach (INCIDENT_GROUPS as $key=>$group): ?>
+                        <button type="button" id="tab-<?=$key?>" role="tab" class="<?=$key?>"
+                            aria-controls="tasks-<?=$key?>" aria-selected="<?=$key===$initialGroup?'true':'false'?>" tabindex="<?=$key===$initialGroup?'0':'-1'?>">
+                            <?=icon($key,21)?><span><?=esc($group['name'])?></span><span class="tab-count" hidden></span>
+                        </button>
+                        <?php endforeach; ?>
+                    </div>
+                    <?php foreach (INCIDENT_GROUPS as $key=>$group): ?>
+                    <div class="task-options <?=$key?>" id="tasks-<?=$key?>" role="tabpanel" aria-labelledby="tab-<?=$key?>" <?=$key!==$initialGroup?'hidden':''?>>
+                        <?php foreach ($group['tasks'] as $code=>$label): ?>
+                        <label class="task-option">
+                            <input type="checkbox" name="tasks[]" value="<?=$code?>" <?=in_array($code,$selected,true)?'checked':''?>>
+                            <span><?=esc($label)?></span>
+                        </label>
+                        <?php endforeach; ?>
+                    </div>
+                    <?php endforeach; ?>
+                    <p id="tasks-hint" class="muted">Có thể chọn nhiều sự cố từ các nhóm khác nhau.</p>
+                    <p id="tasks-error" class="field-error" role="alert" hidden>Chọn ít nhất một sự cố cần xử lý.</p>
+                    <div class="selection-review" hidden>
+                        <details>
+                            <summary><?=icon('chevron',15)?><span data-task-count aria-live="polite"></span></summary>
+                            <div class="selection-items"></div>
+                        </details>
+                        <button type="button" class="plain" data-clear-tasks>Bỏ chọn tất cả</button>
+                    </div>
+                </fieldset>
+                <div>
+                    <div class="note-label">
+                        <label for="incident-note">Ghi chú thêm <span class="muted">(không bắt buộc)</span></label>
+                        <span class="muted" data-note-count></span>
+                    </div>
+                    <textarea id="incident-note" name="body" rows="2" maxlength="4000" placeholder="Mô tả thêm thời điểm, số máy hoặc dấu hiệu của sự cố…"><?=esc($ticket['body']??'')?></textarea>
+                </div>
+            </div>
+            <div class="editor-bottom">
+                <span class="muted"><span class="required-mark">*</span> Bắt buộc</span>
+                <div class="buttons">
+                    <button type="button" class="btn" data-discard>Hủy</button>
+                    <button type="submit" class="btn primary"><?=$editing?'Lưu thay đổi':'Gửi phản ánh'?> <?=icon('arrow',17)?></button>
+                </div>
+            </div>
         </form>
     </dialog>
     <?php

@@ -6,7 +6,7 @@ const GROUPS = [
     'KB2'=>['Phân công và thu hồi','So sánh quyền của Duy trước, trong và sau khi Toàn giao phiếu.'],
     'KB3'=>['Giới hạn vai trò','So sánh quyền xem nhật ký và phân công của người dùng, nhân viên và quản trị viên.'],
     'KB4'=>['Khóa phiếu đã trả lời','Kiểm tra quyền ghi trước và sau phản hồi của nhân viên. Đối chiếu nội dung đã lưu.'],
-    'KB5'=>['Phiên và kiểm soát HTTP','Kiểm tra đăng nhập, biểu mẫu, trang quản trị và đăng xuất qua máy chủ HTTP cục bộ.'],
+    'KB5'=>['Phản ánh sự cố và kiểm soát HTTP','Kiểm tra dữ liệu sự cố, ghi chú, phân quyền, biểu mẫu và phiên qua máy chủ HTTP cục bộ.'],
 ];
 
 function sampleActors(PDO $db): array
@@ -26,9 +26,9 @@ function scenarios(PDO $db, array $actors, callable $send): array
 {
     $cases = [];
     $key = 'KB1';
-    $tag = 'Kiểm chứng '.bin2hex(random_bytes(8));
-    $draft = ['subject'=>$tag,'body'=>'Ghi chú riêng của An'];
-    $modified = ['subject'=>$tag,'body'=>'An cập nhật nội dung'];
+    $tag = 'Phòng Tin học '.bin2hex(random_bytes(8));
+    $draft = ['location'=>$tag,'tasks'=>['network','projector']];
+    $modified = ['location'=>'Phòng A203','tasks'=>['fan','light'],'body'=>'Đèn cạnh bảng bị nhấp nháy.'];
     $agent = $actors['staff']['id'];
     $owner = $actors['an']['id'];
     $state = fn(int $id) => query($db,'SELECT * FROM tickets WHERE id=?',[$id])->fetch();
@@ -61,28 +61,35 @@ function scenarios(PDO $db, array $actors, callable $send): array
     $new = $run('An tạo phiếu, máy chủ xác định chủ sở hữu','an','create',$draft+['owner_id'=>$actors['binh']['id']],200,
         fn($r)=>[($state($r['id']??0)['owner_id']??null)===$owner,'Chủ phiếu là An']);
     $id = $new['id'] ?? 0;
-    if (!$id || ($state($id)['subject']??null)!==$tag) throw new RuntimeException('Không tạo được phiếu đối chứng.');
+    if (!$id || ($state($id)['location']??null)!==$tag) throw new RuntimeException('Không tạo được phiếu đối chứng.');
     $ref = ['id'=>$id];
-    $run('An đọc phiếu của mình','an','view',$ref,200,fn($r)=>[($r['ticket']['body']??null)===$draft['body'],'Đúng nội dung']);
+    $run('An đọc phiếu nhiều sự cố, không ghi chú','an','view',$ref,200,fn($r)=>[
+        ($r['ticket']['body']??null)==='' && ($r['ticket']['tasks']??null)===$draft['tasks']
+        && ($r['ticket']['location']??null)===$tag,'Đủ hai mục và địa điểm, ghi chú trống']);
     $run('Bình đọc phiếu của An','binh','view',$ref,403);
     $run('Danh sách của Bình không chứa phiếu của An','binh','list',[],200,
         fn($r)=>[isset($r['tickets']) && !in_array($id,array_column($r['tickets'],'id')),'Đã lọc danh sách']);
     $run('Bình sửa phiếu của An','binh','edit',$ref+$modified,403);
     $run('Bình xóa phiếu của An','binh','delete',$ref,403);
-    $run('An sửa phiếu đang chờ','an','edit',$ref+$modified,200,fn()=>[$state($id)['body']===$modified['body'],'Đã lưu thay đổi']);
+    $run('An sửa phiếu đang chờ','an','edit',$ref+$modified,200,function() use ($state,$id,$modified) {
+        $saved=$state($id);
+        return [$saved['body']===$modified['body'] && $saved['location']===$modified['location']
+            && json_decode($saved['tasks'],true)===$modified['tasks'],'Đã lưu địa điểm, sự cố và ghi chú'];
+    });
     $run('An xóa phiếu đang chờ','an','delete',$ref,200,fn()=>[$state($id)===false,'Không còn phiếu']);
 
     $key='KB2';
     $new = $run('An gửi phiếu mới','an','create',$draft,200,fn($r)=>[isset($r['id']),'Có mã phiếu']);
     $id = $new['id'] ?? 0;
-    if (!$id || ($state($id)['subject']??null)!==$tag) throw new RuntimeException('Thiếu phiếu đối chứng.');
+    if (!$id || ($state($id)['location']??null)!==$tag) throw new RuntimeException('Thiếu phiếu đối chứng.');
     $ref=['id'=>$id];
     $grant=$ref+['agent_id'=>$agent];
     $revoke=$ref+['agent_id'=>0];
-    $answer=$ref+['answer'=>'Đã xử lý yêu cầu.'];
+    $answer=$ref+['answer'=>'Đã khôi phục kết nối mạng và kiểm tra máy chiếu.'];
     $run('Duy đọc khi chưa được giao','staff','view',$ref,403);
     $run('Toàn giao phiếu cho Duy','admin','assign',$grant,200,fn()=>[$state($id)['agent_id']===$agent,'Đã gán đúng nhân viên']);
-    $run('Duy đọc phiếu được giao','staff','view',$ref,200,fn($r)=>[($r['ticket']['subject']??null)===$tag,'Đúng phiếu']);
+    $run('Duy đọc phiếu được giao','staff','view',$ref,200,fn($r)=>[($r['ticket']['location']??null)===$tag
+        && ($r['ticket']['tasks']??null)===$draft['tasks'],'Đúng địa điểm và các mục cần xử lý']);
     $run('An sửa khi đã có người xử lý','an','edit',$ref+$modified,403);
     $run('Duy xóa phiếu được giao','staff','delete',$ref,403);
     $run('Toàn thu hồi phiếu','admin','assign',$revoke,200,fn()=>[$state($id)['agent_id']===null,'Đã bỏ phân công']);

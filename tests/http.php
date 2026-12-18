@@ -79,6 +79,100 @@ function httpChecks(PDO $db, string $base, array $samples): array
     $record=query($db,'SELECT * FROM tickets WHERE owner_id=? AND agent_id IS NULL ORDER BY id LIMIT 1',[$actors['an']['id']])->fetch();
     $id=$record['id'];
     $path='?page=ticket&id=PH-'.str_pad((string)$id,4,'0',STR_PAD_LEFT);
+    $reports=$db->query('SELECT * FROM tickets ORDER BY id')->fetchAll();
+    $valid=['location'=>'Phòng thí nghiệm','tasks'=>['network','socket','water']];
+    foreach ([
+        'Phiếu chỉ có tiêu đề và nội dung'=>['subject'=>'Hỗ trợ','body'=>'Nội dung'],
+        'Thiếu danh sách sự cố'=>['location'=>'Phòng A'],
+        'Địa điểm chỉ có khoảng trắng'=>['location'=>'   ']+$valid,
+        'Địa điểm quá dài'=>['location'=>str_repeat('Đ',121)]+$valid,
+        'Mã sự cố ngoài danh mục'=>['tasks'=>['power','unknown']]+$valid,
+        'Mã sự cố lặp lại'=>['tasks'=>['fan','fan']]+$valid,
+        'Danh sách sự cố sai cấu trúc'=>['tasks'=>[['fan']]]+$valid,
+        'Ghi chú sai cấu trúc'=>['body'=>['text']]+$valid,
+        'Ghi chú dài hơn 4.000 ký tự'=>['body'=>str_repeat('Đ',4001)]+$valid,
+    ] as $label=>$form) {
+        [$status,$json]=$an->send('create',$form);
+        $add($label,422,$status,isset($json['error']) && $reports===$db->query('SELECT * FROM tickets ORDER BY id')->fetchAll(),
+            'Không tạo phiếu');
+    }
+    [$status,$json]=$an->send('edit',['id'=>$id,'location'=>'Phòng B','tasks'=>['other']]);
+    $add('Sửa phiếu với mục ngoài danh sách',422,$status,
+        $record===query($db,'SELECT * FROM tickets WHERE id=?',[$id])->fetch(),'Phiếu giữ nguyên');
+    [$status,$html]=$an->request('?page=tickets',null,true);
+    $add('Biểu mẫu phản ánh sự cố của trường',200,$status,
+        substr_count($html,'name="tasks[]"')===16 && str_contains($html,'name="location" required')
+        && substr_count($html,'role="tab"')===4 && substr_count($html,'role="tabpanel"')===4
+        && str_contains($html,'data-clear-tasks') && str_contains($html,'data-note-count')
+        && str_contains($html,'Ghi chú thêm') && !str_contains($html,'name="subject"'),'Đủ 4 nhóm, 16 mục và trường địa điểm');
+    [$status,$html]=$an->request($path,null,true);
+    $add('Mở lại phiếu để chỉnh sửa',200,$status,str_contains($html,'value="projector" checked')
+        && str_contains($html,'value="audio" checked') && str_contains($html,'value="Phòng đa năng"')
+        && str_contains($html,'aria-controls="tasks-equipment" aria-selected="true"')
+        && str_contains($html,'Ghi chú của người gửi'),'Mở đúng nhóm và giữ lựa chọn, địa điểm, ghi chú');
+    [$status,$json]=$an->send('create',$valid+['body'=>'   ','subject'=>'Tiêu đề tự nhập']);
+    $sampleId=$json['id']??0;
+    $created=query($db,'SELECT * FROM tickets WHERE id=?',[$sampleId])->fetch();
+    $add('Gửi nhiều nhóm với ghi chú trống',200,$status,$created && $created['body']===''
+        && $created['subject']==='Mất kết nối mạng hoặc Wi-Fi và 2 sự cố khác'
+        && json_decode($created['tasks'],true)===$valid['tasks'],'Tiêu đề tự động và đủ các mục');
+    [$status,$html]=$admin->request('?page=ticket&id='.$sampleId,null,true);
+    $add('Quản trị viên đọc phiếu nhiều nhóm',200,$status,str_contains($html,$valid['location'])
+        && str_contains($html,'Mất kết nối mạng hoặc Wi-Fi') && str_contains($html,'Ổ cắm hoặc công tắc bị hỏng')
+        && str_contains($html,'Rò rỉ nước hoặc tắc đường ống') && !str_contains($html,'Ghi chú của người gửi'),
+        'Đủ ba sự cố, không hiện ghi chú rỗng');
+    [$status,$html]=$admin->request('?page=tickets&group=electricity',null,true);
+    $add('Mở danh sách theo nhóm Điện',200,$status,str_contains($html,'value="electricity" selected')
+        && str_contains($html,'data-groups="it electricity facilities"'),'Đúng nhóm lọc và phiếu liên nhóm');
+    [$status,$html]=$admin->request('',null,true);
+    $add('Mở tổng quan của quản trị viên',200,$status,substr_count($html,'?page=tickets&amp;group=')===4
+        && str_contains($html,'Phản ánh theo nhóm sự cố'),'Có liên kết đến bốn nhóm');
+    $add('Bảng điều hành ưu tiên phiếu chờ lâu nhất',200,$status,
+        str_contains($html,'Bảng điều hành') && str_contains($html,'id="days-7"') && str_contains($html,'id="days-14"')
+        && str_contains($html,'data-open="assign-5"') && str_contains($html,'data-open="assign-'.$sampleId.'"')
+        && strpos($html,'data-open="assign-5"')<strpos($html,'data-open="assign-'.$sampleId.'"')
+        && str_contains($html,'Ổ cắm hoặc công tắc bị hỏng') && str_contains($html,'Rò rỉ nước hoặc tắc đường ống'),
+        'Phiếu gửi trước đứng trước, có biểu đồ và chi tiết phân công');
+    foreach (['an'=>'Người gửi','staff'=>'Nhân viên'] as $who=>$label) {
+        [$status,$otherHome]=$clients[$who]->request('?page=home&archive=1',null,true);
+        $add($label.' mở trang chủ',200,$status,!str_contains($otherHome,'Bảng điều hành')
+            && !str_contains($otherHome,'name="from_queue"') && !str_contains($otherHome,'data-agent-filter')
+            && str_contains($otherHome,'Xin chào'),'Không hiển thị dashboard quản trị');
+    }
+    $note=str_repeat('Đ',3998)."\nA";
+    [$status]=$an->send('edit',['id'=>$sampleId,'body'=>str_replace("\n","\r\n",$note)]+$valid);
+    $add('Ghi chú 4.000 ký tự có xuống dòng',200,$status,
+        query($db,'SELECT body FROM tickets WHERE id=?',[$sampleId])->fetchColumn()===$note,
+        'Lưu đầy đủ và tính mỗi lần xuống dòng là một ký tự');
+    $assign=['id'=>$sampleId,'agent_id'=>$actors['staff']['id'],'from_queue'=>'school'];
+    $assignee=fn()=>query($db,'SELECT agent_id FROM tickets WHERE id=?',[$sampleId])->fetchColumn();
+    [$status]=$clients['staff']->send('assign',$assign);
+    $add('Nhân viên gửi biểu mẫu phân công nhanh',403,$status,$assignee()===null,'Phiếu vẫn chờ phân công');
+    [$status]=$admin->request('', ['op'=>'assign','csrf'=>$admin->token]+$assign,true);
+    $add('Quản trị viên phân công nhanh',303,$status,$assignee()===$actors['staff']['id'],'Đã giao đúng nhân viên');
+    [$status,$json]=$admin->send('assign',$assign);
+    $add('Phân công nhanh từ danh sách đã cũ',409,$status,$assignee()===$actors['staff']['id']
+        && isset($json['error']),'Giữ nguyên người phụ trách');
+    [$status,$html]=$admin->request('?page=tickets&state=active&agent='.$actors['staff']['id'],null,true);
+    $add('Lọc nhân viên từ bảng điều hành',200,$status,
+        str_contains($html,'value="'.$actors['staff']['id'].'" selected') && str_contains($html,'value="active" selected')
+        && str_contains($html,'data-agent="'.$actors['staff']['id'].'"'),'Đã chọn đúng nhân viên và trạng thái');
+    $admin->send('assign',['id'=>$sampleId,'agent_id'=>0]);
+    $an->send('delete',['id'=>$sampleId]);
+    query($db,'INSERT INTO tickets(owner_id,subject,body) VALUES(?,?,?)',[$actors['an']['id'],'Phiếu trước nâng cấp','Nội dung cũ']);
+    $oldId=(int)$db->lastInsertId();
+    [$status,$html]=$an->request('?page=tickets&archive=1',null,true);
+    [, $current]=$an->request('?page=tickets',null,true);
+    [, $other]=$clients['binh']->request('?page=tickets&archive=1',null,true);
+    $add('Phiếu cũ được tách riêng theo quyền',200,$status,str_contains($html,'Phiếu trước nâng cấp')
+        && !str_contains($current,'Phiếu trước nâng cấp') && !str_contains($other,'Phiếu trước nâng cấp'),
+        'Chỉ chủ phiếu thấy trong danh sách cũ của mình');
+    [$status,$oldHome]=$admin->request('?page=home&archive=1',null,true);
+    $add('Bảng điều hành lọc riêng phiếu cũ',200,$status,str_contains($oldHome,'Phiếu trước nâng cấp')
+        && str_contains($oldHome,'name="from_queue" value="legacy"')
+        && !str_contains($oldHome,'Phản ánh theo nhóm sự cố') && !str_contains($oldHome,$record['subject']),
+        'Không trộn số liệu theo mẫu trường học');
+    $an->send('delete',['id'=>$oldId]);
     $guest=new LocalClient($base);
     [$status,$json]=$guest->request($path);
     $add('Khách chưa đăng nhập mở phiếu',401,$status,isset($json['error']) && count($json)===1,'Chỉ trả lỗi');
@@ -112,13 +206,14 @@ function httpChecks(PDO $db, string $base, array $samples): array
         $beforeState==='new' && $afterState==='active' && str_contains($html,'Phiếu đã được phân công')
         && !str_contains($html,'data-open="editor"') && !str_contains($html,'data-open="remove"'),
         'Đã chuyển sang chế độ chỉ xem');
-    $edit=['op'=>'edit','id'=>$id,'subject'=>'Bản nháp của An','body'=>'Đề nghị <bổ sung> & xác nhận'];
+    $edit=['op'=>'edit','id'=>$id,'location'=>'Phòng A304','tasks'=>['light','door'],'body'=>'Đề nghị <bổ sung> & xác nhận'];
     [$status,$html]=$an->request('',['csrf'=>$an->token]+$edit,true);
     $logged=query($db,"SELECT outcome FROM events WHERE actor_id=? AND ticket_id=? AND operation='edit' ORDER BY id DESC LIMIT 1",
         [$actors['an']['id'],$id])->fetchColumn();
     $add('An lưu từ biểu mẫu mở trước khi giao phiếu',403,$status,
         $readRow()===$assigned && (int)$logged===403 && str_contains($html,'Thay đổi chưa được lưu')
         && str_contains($html,'Xem bản nháp') && str_contains($html,'Đề nghị &lt;bổ sung&gt; &amp; xác nhận')
+        && str_contains($html,$edit['location']) && str_contains($html,'Đèn hỏng hoặc nhấp nháy') && str_contains($html,'Cửa hoặc khóa bị kẹt')
         && str_contains($html,$record['body']) && !str_contains($html,'data-open="editor"'),
         'Có bản nháp, phiếu giữ nguyên, nhật ký ghi 403');
     [$status,$html]=$an->request('',['csrf'=>$an->token,'op'=>'delete','id'=>$id],true);
@@ -128,7 +223,7 @@ function httpChecks(PDO $db, string $base, array $samples): array
     [$status,$html]=$clients['binh']->request('',['csrf'=>$clients['binh']->token]+$edit,true);
     $add('Bình sửa phiếu đã phân công của An',403,$status,
         $readRow()===$assigned && str_contains($html,'Truy cập bị từ chối') && !str_contains($html,'ticket-access')
-        && !str_contains($html,$record['body']) && !str_contains($html,$record['subject']) && !str_contains($html,$edit['subject'])
+        && !str_contains($html,$record['body']) && !str_contains($html,$record['location']) && !str_contains($html,$edit['location'])
         && $clients['binh']->ticketStateHeader($path)===null,
         'Không lộ nội dung, trạng thái hoặc bản nháp');
     // Both tabs were open when one actor changed the assignment or answered first.

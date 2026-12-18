@@ -7,12 +7,20 @@ $closedAssignment=$me['role']==='admin' && $state==='done';
 $editable=showControl($me,'edit',$t);
 $deletable=showControl($me,'delete',$t);
 $draft=null;
-if ($blockedAction==='edit' && is_string($_POST['subject']??null) && is_string($_POST['body']??null)
-    && mb_strlen($_POST['subject'])<=120 && mb_strlen($_POST['body'])<=4000) {
-    $draft=$_POST['subject']."\n\n".$_POST['body'];
+if ($blockedAction==='edit') {
+    try {
+        $attempt=incidentInput($_POST);
+        $draft=$attempt['location'];
+        foreach (selectedGroups($attempt['tasks']) as $key=>$labels) {
+            $draft.="\n".INCIDENT_GROUPS[$key]['name'].' · '.implode(', ',$labels);
+        }
+        if ($attempt['body']!=='') $draft.="\n\n".$attempt['body'];
+    } catch (HttpFault) {
+        // A malformed submission is not a recoverable draft.
+    }
 }
 ?>
-<a class="link" href="?page=tickets"><?=icon('back',17)?> Danh sách phiếu</a>
+<a class="link" href="?page=tickets<?=$t['tasks']===null?'&amp;archive=1':''?>"><?=icon('back',17)?> Danh sách phiếu</a>
 <?php if (($owner && $state!=='new') || $closedAssignment): ?>
     <section class="ticket-access <?=$blockedAction?'blocked-write':''?>" <?=$blockedAction?'role="alert" data-return-to="?page=ticket&amp;id='.$id.'"':'role="status"'?>>
         <span class="access-icon"><?=icon('lock',22)?></span>
@@ -39,7 +47,7 @@ if ($blockedAction==='edit' && is_string($_POST['subject']??null) && is_string($
             <dialog id="draft" aria-labelledby="draft-title">
                 <div class="row"><h2 id="draft-title">Nội dung chưa lưu</h2><button class="plain" data-close aria-label="Đóng"><?=icon('close')?></button></div>
                 <p>Bản nháp chỉ có trên trang này. Hãy sao chép trước khi tải lại hoặc rời trang.</p>
-                <textarea readonly rows="7" id="draft-text" aria-label="Tiêu đề và nội dung chưa lưu"><?=esc($draft)?></textarea>
+                <textarea readonly rows="7" id="draft-text" aria-label="Phản ánh chưa lưu"><?=esc($draft)?></textarea>
                 <div class="buttons end"><button class="btn" data-close>Đóng</button><button class="btn primary" data-copy-draft><?=icon('copy',17)?>Sao chép</button></div>
                 <div class="copy-result" role="status"></div>
             </dialog>
@@ -49,8 +57,23 @@ if ($blockedAction==='edit' && is_string($_POST['subject']??null) && is_string($
 <div class="detail-grid" <?php if (!$blockedAction && $state!=='done'): ?>data-watch-ticket="<?=$id?>" data-state-at-open="<?=$state?>"<?php endif; ?>>
     <section class="panel stack">
         <div class="row"><span class="code"><?=refCode($id)?></span><?=badge($state)?></div>
-        <h2><?=esc($t['subject'])?></h2>
-        <div class="body-text"><?=esc($t['body'])?></div>
+        <?php if ($t['tasks']===null): ?>
+            <h2><?=esc($t['subject'])?></h2>
+            <div class="body-text"><?=esc($t['body'])?></div>
+        <?php else: ?>
+            <h2 class="incident-place"><?=icon('pin',22)?><?=esc($t['location'])?></h2>
+            <div class="incident-items">
+                <?php foreach (selectedGroups($t['tasks']) as $key=>$labels): ?>
+                <div class="task-group <?=$key?>">
+                    <h3><?=icon($key,18)?> <?=esc(INCIDENT_GROUPS[$key]['name'])?></h3>
+                    <ul><?php foreach ($labels as $label): ?><li><?=esc($label)?></li><?php endforeach; ?></ul>
+                </div>
+                <?php endforeach; ?>
+            </div>
+            <?php if ($t['body']!==''): ?>
+                <div><strong>Ghi chú của người gửi</strong><div class="body-text"><?=esc($t['body'])?></div></div>
+            <?php endif; ?>
+        <?php endif; ?>
         <?php if ($t['answer']!==null): ?>
         <div class="response" id="ticket-answer" tabindex="-1">
             <strong><?=icon('done',18)?> Trả lời từ <?=esc($t['agent'])?></strong>

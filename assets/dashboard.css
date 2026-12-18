@@ -1,0 +1,150 @@
+.content {gap:18px;padding-top:22px;font-variant-numeric:tabular-nums}
+.top {padding-block:16px}
+.dashboard-time,.dashboard-head,.source-tabs,.source-tabs a,.period,.overview-metric,
+.queue-tabs,.queue-tabs button,.queue-line,.queue-info,.queue-foot,.progress-body,
+.progress-legend a,.chart-legend,.chart-legend span,.staff-row a:first-child {display:flex;align-items:center}
+.dashboard-time {color:#aabed9;gap:10px;font-size:14px}
+.dashboard-time a {color:var(--cyan);padding:9px;background:#152742;border:1px solid #294564;border-radius:10px;margin-left:6px}
+.dashboard-time a:hover {border-color:var(--cyan)}
+.dashboard-head,.queue-foot {justify-content:space-between;gap:12px}
+.dashboard-head .btn {min-height:40px}
+.source-tabs,.period {border-radius:12px;background:#091529;border:1px solid #243851;padding:4px;gap:4px}
+.source-tabs a,.period button {gap:9px;color:#a6b9d4;font-size:14px;font-weight:550;border-radius:8px;padding:8px 13px}
+.source-tabs a:hover,.period button:hover {color:white}
+.source-tabs a[aria-current],.period [aria-pressed="true"] {background:#193452;color:#73e6ff;box-shadow:inset 0 0 0 1px #2a5979}
+.source-tabs b,.queue-tabs b {font-size:12px;min-width:23px;padding:1px 6px;border-radius:6px;text-align:center;background:#233654;color:#cadaef}
+.source-tabs [aria-current] b {background:#124866;color:#8fecff}
+.overview-metric {position:relative;gap:15px;padding:18px;line-height:1.4;font-size:14px;color:#b8cbe2;transition:border-color .2s}
+.overview-metric:hover {border-color:var(--tint)}
+.overview-metric .tile {width:44px;height:44px;border-radius:13px}
+.overview-metric strong {display:block;margin-top:6px;color:white;font-size:30px;line-height:1.05}
+.overview-metric>svg {color:#829aba;margin-left:auto}
+.dashboard-grid {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(345px,1fr);gap:18px}
+.dashboard-grid .panel,.categories {padding:21px 22px}
+.dashboard-grid h2,.categories h2 {font-size:18px;letter-spacing:-.015em}
+.dashboard-grid .queue {display:flex;flex-direction:column;padding:0;overflow:hidden}
+.queue-tabs {gap:24px;padding:0 22px;border-bottom:1px solid var(--line)}
+.queue-tabs button {padding:18px 0 16px;gap:8px;font-size:14px;font-weight:600;color:#abbfdb;border-bottom:2px solid transparent}
+.queue-tabs button[aria-pressed="true"] {color:var(--cyan);border-color:currentColor}
+.queue-tabs button:hover {color:white}
+.queue-tabs b {color:var(--tint);background:color-mix(in srgb,currentColor 12%,transparent)}
+.queue>[id] {display:flex;flex-direction:column;flex:1}
+.queue-body {flex:1;max-height:285px;overflow:auto;scrollbar-width:thin;scrollbar-color:#395274 transparent}
+.queue-line {padding:14px 22px;gap:12px}
+.queue-line+.queue-line {border-top:1px solid #233650}
+.queue-line:hover {background:#14243c}
+.queue-main {flex:1;min-width:0;display:grid;gap:3px}
+.queue-main strong,.queue-main small {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.queue-main strong {font-size:15px;font-weight:600}
+.queue-main:hover strong {color:var(--cyan)}
+.queue-main small {margin:0}
+.queue-main small svg {vertical-align:-2px}
+.queue-info {gap:11px;font-size:12px;color:#96aac6}
+.queue-info .code {font-size:13px}
+.quick-assign {min-height:36px;font-size:13px;color:#66e3ff;border-color:#235573;background:#10314a;padding:8px 12px}
+.quick-assign:hover {border-color:var(--cyan)}
+.queue-line dialog {overflow-wrap:anywhere}
+.assign-items {padding:13px 15px;border-radius:10px;background:#0a172a;margin-bottom:18px}
+.assign-items div {display:flex;align-items:baseline;gap:10px;color:#dce9fa;font-size:14px}
+.assign-items div+div {margin-top:8px}
+.assign-items svg {color:var(--tint);align-self:flex-start;margin-top:3px}
+.queue-line form .row {margin:0}
+.queue-foot {border-top:1px solid var(--line);padding:12px 22px;color:var(--muted);font-size:12.5px}
+.queue-foot .link {font-size:13px}
+.progress-panel {display:flex;flex-direction:column}
+.progress-body {flex:1;justify-content:center;gap:clamp(14px,1.8vw,28px);padding-top:12px}
+.donut {position:relative;width:45%;max-width:168px}
+.donut svg {display:block;width:100%;transform:rotate(-90deg)}
+.donut circle[class] {stroke:var(--tint)}
+.donut div {position:absolute;inset:0;display:grid;align-content:center;text-align:center}
+.donut strong {font-size:clamp(24px,2vw,32px);letter-spacing:-.04em;line-height:1.2}
+.donut small {font-size:12px}
+.progress-legend {flex:1}
+.progress-legend a {gap:8px;color:#b9cce4;font-size:13px;padding:11px 0;white-space:nowrap}
+.progress-legend a+a {border-top:1px solid var(--line)}
+.progress-legend strong {font-size:16px;color:#fff;margin-left:auto}
+.progress-legend a:hover,.staff-row a:hover,.categories a:hover {color:var(--tint,var(--cyan))}
+.progress-legend i,.chart-legend i {width:9px;height:9px;background:var(--tint);border-radius:3px;flex:none}
+.period {padding:3px;border-radius:9px}
+.period button {padding:5px 9px;font-size:12px;border-radius:6px}
+.chart-legend {gap:18px;font-size:12px;color:#b6c9e4;margin-top:10px}
+.chart-legend span {gap:7px}
+.incoming {--tint:#6daafa}
+.day-chart {display:flex;height:140px;margin:20px 0 23px;gap:12px;font-size:11px;color:#99b1ce}
+.axis {display:flex;flex-direction:column;align-items:end;justify-content:space-between;margin:-8px 0}
+.plot {display:flex;flex:1;position:relative;background:linear-gradient(#273953 1px,transparent 1px) 0 0/100% 25%;border-bottom:1px solid #314661}
+.day {flex:1;display:flex;justify-content:center;min-width:0;outline-offset:0}
+.day svg {width:78%;height:100%;max-width:44px}
+.day rect {fill:var(--tint)}
+.day>span {position:absolute;top:calc(100% + 6px)}
+.day>b {display:none;position:absolute;z-index:1;top:0;left:50%;transform:translateX(-50%);font-size:12px;font-weight:500;white-space:nowrap;color:white;background:#213957;border:1px solid #446287;border-radius:8px;padding:7px 10px;pointer-events:none}
+.day:is(:hover,:focus) {background:#449af313}
+.day:is(:hover,:focus)>b {display:block}
+#days-14 .day:nth-child(odd)>span {display:none}
+.staff-row {display:grid;grid-template-columns:minmax(0,1fr) 65px 65px;align-items:center;gap:8px;text-align:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.staff-row:last-child {border-bottom:none}
+.staff-row>:first-child {text-align:left}
+.column-titles {font-size:12px;color:#9fb4d0;margin-top:10px;padding-block:12px}
+.staff-row a {font-size:14px;overflow-wrap:anywhere}
+.staff-row a:first-child {gap:8px}
+.staff-row svg {color:#99b2d4}
+.staff-row a:not(:first-child) {font-weight:650;padding:4px 0;color:var(--tint);border-radius:8px;background:color-mix(in srgb,currentColor 9%,transparent)}
+.staff-row a:hover {text-decoration:underline}
+.categories p {margin:5px 0 18px}
+.categories a {display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;font-size:14px;color:#cddeef;padding:2px}
+.categories a svg {color:var(--tint)}
+.categories strong {font-size:17px;color:white}
+.categories progress {grid-column:1/-1;appearance:none;height:6px;width:100%;border-radius:6px;overflow:hidden;background:#203451;border:none}
+.categories progress::-webkit-progress-bar {background:#203451}
+.categories progress::-webkit-progress-value {background:var(--tint)}
+.categories progress::-moz-progress-bar {background:var(--tint)}
+@media(max-width:1220px) {
+    .overview-metric {padding:14px 12px;gap:10px;font-size:13px}
+    .overview-metric .tile {width:36px;height:38px}
+    .overview-metric>svg {display:none}
+    .dashboard-grid {gap:14px;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr)}
+    .dashboard-grid .panel:not(.queue),.categories {padding:18px 16px}
+    .queue-tabs {gap:15px;padding:0 16px}
+    .queue-tabs button {font-size:13px;gap:6px}
+    .queue-line,.queue-foot {padding-inline:16px}
+}
+@media(max-width:820px) {
+    .dashboard-grid {grid-template-columns:minmax(0,1fr)}
+    .progress-body {gap:32px}
+    .progress-legend {max-width:250px}
+    .donut {max-width:144px}
+    .categories .stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px) {
+    .content {gap:14px;padding-top:16px}
+    .top {padding-block:12px}
+    .dashboard-time {font-size:0;gap:0}
+    .dashboard-time>svg {display:none}
+    .dashboard-head .btn {display:none}
+    .source-tabs {width:100%}
+    .source-tabs a {flex:auto;justify-content:center;padding:8px 4px;font-size:13px;gap:6px}
+    .overview-metric strong {font-size:25px}
+    .overview-metric .tile {width:30px;height:34px}
+    .overview-metric .tile svg {width:18px}
+    .queue-tabs {gap:0;justify-content:space-between;padding:0 12px}
+    .queue-tabs button {padding:14px 0 12px;font-size:12px}
+    .queue-tabs b {min-width:16px;font-size:11px;padding:1px 4px}
+    .queue-line {padding:12px;gap:8px}
+    .queue-main strong {font-size:14px}
+    .quick-assign {padding-inline:9px;font-size:12px}
+    .quick-assign svg {display:none}
+    .queue-foot {font-size:12px}
+    .day-chart {font-size:10px}
+    .progress-body {gap:16px}
+    .dashboard-grid h2,.categories h2 {font-size:16px}
+}
+@media(max-width:390px) {
+    .overview-metric {font-size:12px;gap:7px;padding-inline:8px}
+    .dashboard-grid .panel:not(.queue) {padding:15px 12px}
+    .queue-tabs b,.source-tabs svg {display:none}
+    .categories .stats {grid-template-columns:1fr}
+    .day-chart {gap:5px}
+    .progress-body {gap:12px}
+    .progress-legend a {font-size:12px}
+    .donut {width:40%}
+}

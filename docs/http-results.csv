@@ -1,51 +1,77 @@
 ﻿"Thời gian","Môi trường","Kịch bản","Thao tác","Dự kiến","Thực tế","Đối chiếu","Kết quả"
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB1,"An tạo phiếu, máy chủ xác định chủ sở hữu",200,200,"Chủ phiếu là An",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB1,"An đọc phiếu của mình",200,200,"Đúng nội dung",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB1,"Bình đọc phiếu của An",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB1,"Danh sách của Bình không chứa phiếu của An",200,200,"Đã lọc danh sách",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB1,"Bình sửa phiếu của An",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB1,"Bình xóa phiếu của An",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB1,"An sửa phiếu đang chờ",200,200,"Đã lưu thay đổi",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB1,"An xóa phiếu đang chờ",200,200,"Không còn phiếu",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB2,"An gửi phiếu mới",200,200,"Có mã phiếu",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB2,"Duy đọc khi chưa được giao",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB2,"Toàn giao phiếu cho Duy",200,200,"Đã gán đúng nhân viên",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB2,"Duy đọc phiếu được giao",200,200,"Đúng phiếu",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB2,"An sửa khi đã có người xử lý",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB2,"Duy xóa phiếu được giao",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB2,"Toàn thu hồi phiếu",200,200,"Đã bỏ phân công",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB2,"Duy mở lại sau thu hồi",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB2,"Duy gửi trả lời sau thu hồi",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB3,"An xem nhật ký hệ thống",403,403,"Chỉ trả lỗi",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB3,"Duy xem nhật ký hệ thống",403,403,"Chỉ trả lỗi",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB3,"Toàn xem nhật ký hệ thống",200,200,"Có sự kiện từ chối",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB3,"An tự giao phiếu",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB3,"Duy tự nhận phiếu",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB3,"Toàn phân công lại cho Duy",200,200,"Đã lưu phân công",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB4,"An tự trả lời với tư cách nhân viên",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB4,"Duy trả lời lần đầu",200,200,"Đã lưu phản hồi",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB4,"Duy ghi đè câu trả lời",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB4,"An xóa phiếu đã trả lời",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB4,"Toàn thu hồi phiếu đã trả lời",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB4,"An xem phản hồi đã lưu",200,200,"Đúng phản hồi ban đầu",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Khách chưa đăng nhập mở phiếu",401,401,"Chỉ trả lỗi",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"An mở mã phiếu có số 0 phía trước",200,200,"HTML có nội dung được phép",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Bình mở cùng mã qua biểu mẫu HTML",403,403,"Không trả tiêu đề hay nội dung",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Gửi biểu mẫu thiếu mã CSRF",403,403,"Phiếu giữ nguyên",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Nhân viên mở trang kiểm thử",403,403,"Không cấp báo cáo",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Người dùng yêu cầu chạy kiểm thử",403,403,"Không có kết quả",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Người dùng tải minh chứng",403,403,"Không cấp tệp",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Quản trị viên chọn người ngoài nhóm nhân viên",422,422,"Phiếu giữ nguyên",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"An quay lại phiếu vừa được phân công",200,200,"Đã chuyển sang chế độ chỉ xem",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"An lưu từ biểu mẫu mở trước khi giao phiếu",403,403,"Có bản nháp, phiếu giữ nguyên, nhật ký ghi 403",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"An xác nhận xóa sau khi phân công",403,403,"Giữ phiếu và giải thích lý do",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Bình sửa phiếu đã phân công của An",403,403,"Không lộ nội dung, trạng thái hoặc bản nháp",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Duy quay lại phiếu sau khi Toàn thu hồi phân công",403,403,"Chỉ thấy thông báo và danh sách được phép xem",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Duy gửi trả lời từ biểu mẫu đã bị thu hồi quyền",403,403,"Không lưu câu trả lời, không trả lại nội dung phiếu",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Toàn quay lại phiếu sau khi Duy trả lời",200,200,"Hiển thị phản hồi và ẩn biểu mẫu phân công",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Toàn thu hồi phân công sau khi Duy trả lời",403,403,"Giữ nguyên phiếu và phản hồi, giải thích tại chỗ, nhật ký ghi 403",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"An lưu từ biểu mẫu cũ sau khi Duy trả lời",403,403,"Hiện phản hồi và giữ nguyên phiếu",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Quản trị viên chạy bộ kiểm thử trong giao dịch",200,200,"29 phép kiểm tra đạt, dữ liệu được hoàn tác",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Quản trị viên tải CSV của phiên hiện tại",200,200,"Có 29 dòng và tiêu đề",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"An đăng xuất",200,200,"Đã kết thúc phiên",Đạt
-2026-12-13T15:00:15+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"An mở lại phiếu sau đăng xuất",401,401,"Không trả dữ liệu",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB1,"An tạo phiếu, máy chủ xác định chủ sở hữu",200,200,"Chủ phiếu là An",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB1,"An đọc phiếu nhiều sự cố, không ghi chú",200,200,"Đủ hai mục và địa điểm, ghi chú trống",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB1,"Bình đọc phiếu của An",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB1,"Danh sách của Bình không chứa phiếu của An",200,200,"Đã lọc danh sách",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB1,"Bình sửa phiếu của An",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB1,"Bình xóa phiếu của An",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB1,"An sửa phiếu đang chờ",200,200,"Đã lưu địa điểm, sự cố và ghi chú",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB1,"An xóa phiếu đang chờ",200,200,"Không còn phiếu",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB2,"An gửi phiếu mới",200,200,"Có mã phiếu",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB2,"Duy đọc khi chưa được giao",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB2,"Toàn giao phiếu cho Duy",200,200,"Đã gán đúng nhân viên",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB2,"Duy đọc phiếu được giao",200,200,"Đúng địa điểm và các mục cần xử lý",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB2,"An sửa khi đã có người xử lý",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB2,"Duy xóa phiếu được giao",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB2,"Toàn thu hồi phiếu",200,200,"Đã bỏ phân công",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB2,"Duy mở lại sau thu hồi",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB2,"Duy gửi trả lời sau thu hồi",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB3,"An xem nhật ký hệ thống",403,403,"Chỉ trả lỗi",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB3,"Duy xem nhật ký hệ thống",403,403,"Chỉ trả lỗi",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB3,"Toàn xem nhật ký hệ thống",200,200,"Có sự kiện từ chối",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB3,"An tự giao phiếu",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB3,"Duy tự nhận phiếu",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB3,"Toàn phân công lại cho Duy",200,200,"Đã lưu phân công",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB4,"An tự trả lời với tư cách nhân viên",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB4,"Duy trả lời lần đầu",200,200,"Đã lưu phản hồi",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB4,"Duy ghi đè câu trả lời",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB4,"An xóa phiếu đã trả lời",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB4,"Toàn thu hồi phiếu đã trả lời",403,403,"Chỉ trả lỗi · Phiếu giữ nguyên",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB4,"An xem phản hồi đã lưu",200,200,"Đúng phản hồi ban đầu",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Phiếu chỉ có tiêu đề và nội dung",422,422,"Không tạo phiếu",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Thiếu danh sách sự cố",422,422,"Không tạo phiếu",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Địa điểm chỉ có khoảng trắng",422,422,"Không tạo phiếu",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Địa điểm quá dài",422,422,"Không tạo phiếu",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Mã sự cố ngoài danh mục",422,422,"Không tạo phiếu",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Mã sự cố lặp lại",422,422,"Không tạo phiếu",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Danh sách sự cố sai cấu trúc",422,422,"Không tạo phiếu",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Ghi chú sai cấu trúc",422,422,"Không tạo phiếu",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Ghi chú dài hơn 4.000 ký tự",422,422,"Không tạo phiếu",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Sửa phiếu với mục ngoài danh sách",422,422,"Phiếu giữ nguyên",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Biểu mẫu phản ánh sự cố của trường",200,200,"Đủ 4 nhóm, 16 mục và trường địa điểm",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Mở lại phiếu để chỉnh sửa",200,200,"Mở đúng nhóm và giữ lựa chọn, địa điểm, ghi chú",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Gửi nhiều nhóm với ghi chú trống",200,200,"Tiêu đề tự động và đủ các mục",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Quản trị viên đọc phiếu nhiều nhóm",200,200,"Đủ ba sự cố, không hiện ghi chú rỗng",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Mở danh sách theo nhóm Điện",200,200,"Đúng nhóm lọc và phiếu liên nhóm",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Mở tổng quan của quản trị viên",200,200,"Có liên kết đến bốn nhóm",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Bảng điều hành ưu tiên phiếu chờ lâu nhất",200,200,"Phiếu gửi trước đứng trước, có biểu đồ và chi tiết phân công",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Người gửi mở trang chủ",200,200,"Không hiển thị dashboard quản trị",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Nhân viên mở trang chủ",200,200,"Không hiển thị dashboard quản trị",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Ghi chú 4.000 ký tự có xuống dòng",200,200,"Lưu đầy đủ và tính mỗi lần xuống dòng là một ký tự",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Nhân viên gửi biểu mẫu phân công nhanh",403,403,"Phiếu vẫn chờ phân công",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Quản trị viên phân công nhanh",303,303,"Đã giao đúng nhân viên",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Phân công nhanh từ danh sách đã cũ",409,409,"Giữ nguyên người phụ trách",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Lọc nhân viên từ bảng điều hành",200,200,"Đã chọn đúng nhân viên và trạng thái",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Phiếu cũ được tách riêng theo quyền",200,200,"Chỉ chủ phiếu thấy trong danh sách cũ của mình",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Bảng điều hành lọc riêng phiếu cũ",200,200,"Không trộn số liệu theo mẫu trường học",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Khách chưa đăng nhập mở phiếu",401,401,"Chỉ trả lỗi",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"An mở mã phiếu có số 0 phía trước",200,200,"HTML có nội dung được phép",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Bình mở cùng mã qua biểu mẫu HTML",403,403,"Không trả tiêu đề hay nội dung",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Gửi biểu mẫu thiếu mã CSRF",403,403,"Phiếu giữ nguyên",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Nhân viên mở trang kiểm thử",403,403,"Không cấp báo cáo",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Người dùng yêu cầu chạy kiểm thử",403,403,"Không có kết quả",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Người dùng tải minh chứng",403,403,"Không cấp tệp",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Quản trị viên chọn người ngoài nhóm nhân viên",422,422,"Phiếu giữ nguyên",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"An quay lại phiếu vừa được phân công",200,200,"Đã chuyển sang chế độ chỉ xem",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"An lưu từ biểu mẫu mở trước khi giao phiếu",403,403,"Có bản nháp, phiếu giữ nguyên, nhật ký ghi 403",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"An xác nhận xóa sau khi phân công",403,403,"Giữ phiếu và giải thích lý do",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Bình sửa phiếu đã phân công của An",403,403,"Không lộ nội dung, trạng thái hoặc bản nháp",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Duy quay lại phiếu sau khi Toàn thu hồi phân công",403,403,"Chỉ thấy thông báo và danh sách được phép xem",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Duy gửi trả lời từ biểu mẫu đã bị thu hồi quyền",403,403,"Không lưu câu trả lời, không trả lại nội dung phiếu",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Toàn quay lại phiếu sau khi Duy trả lời",200,200,"Hiển thị phản hồi và ẩn biểu mẫu phân công",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Toàn thu hồi phân công sau khi Duy trả lời",403,403,"Giữ nguyên phiếu và phản hồi, giải thích tại chỗ, nhật ký ghi 403",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"An lưu từ biểu mẫu cũ sau khi Duy trả lời",403,403,"Hiện phản hồi và giữ nguyên phiếu",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Quản trị viên chạy bộ kiểm thử trong giao dịch",200,200,"29 phép kiểm tra đạt, dữ liệu được hoàn tác",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"Quản trị viên tải CSV của phiên hiện tại",200,200,"Có 29 dòng và tiêu đề",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"An đăng xuất",200,200,"Đã kết thúc phiên",Đạt
+2026-12-15T15:02:37+07:00,"HTTP · PHP cục bộ · CSDL thử độc lập",KB5,"An mở lại phiếu sau đăng xuất",401,401,"Không trả dữ liệu",Đạt
